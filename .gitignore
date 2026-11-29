@@ -15,7 +15,3 @@ data/*.db-shm
 # الملفات الرقمية الحقيقية (PDF/ZIP) — لا تُرفع على GitHub، تُوضع مباشرة على السيرفر
 private/digital-products/*
 !private/digital-products/.gitkeep
-
-# أداة الرد التلقائي على إنستجرام (Cloudflare Worker) — أسرار محلية
-tools/ig-auto-dm/.dev.vars
-tools/ig-auto-dm/.wrangler/
