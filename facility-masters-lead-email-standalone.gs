@@ -89,7 +89,7 @@ function checkNewLeads() {
         'Please contact the customer as soon as possible. A fast response, ideally within one hour, greatly improves the chance of winning the job.\n\n' +
         'Best regards,\nMiza Media';
 
-      GmailApp.sendEmail(RECIPIENTS, subject, body);
+      GmailApp.sendEmail(RECIPIENTS, subject, body, { name: 'Facility Masters Leads' });
       sent.add(id);
       props.setProperty('sent_ids', JSON.stringify([...sent]));
     }
