@@ -1,0 +1,99 @@
+/**
+ * Facility Masters – instant lead email
+ * Standalone script for the sender account: script.google.com > New project. Run setup() once.
+ * The sender account needs view access to the lead sheet.
+ * Checks the sheet every minute and emails each new lead once.
+ */
+
+const RECIPIENTS = 'Kontakt@facility-masters.de, jobboostj@gmail.com, Jehadh1994@gmail.com';
+const CAMPAIGN_ID = 'c:120252457769690190';
+const TZ = 'Europe/Berlin';
+const SHEET_ID = '1j4B4jPsTpewHI3DoYc0vC6LwHwpgRLdS5dkhQaPp4m4';
+
+// Leads already handled before this script — never emailed again.
+const ALREADY_HANDLED = [
+  'l:935677152846365', 'l:1182712704335522', 'l:3180296562304844',
+  'l:1870187774499054', 'l:1794280954982745', 'l:2050053979042895',
+  'l:1375291299011788', 'l:1461779705500016', 'l:1716801760125137',
+  'l:1853661365720360'
+];
+
+function setup() {
+  const props = PropertiesService.getScriptProperties();
+  const sent = getSent_();
+  ALREADY_HANDLED.forEach(id => sent.add(id));
+  props.setProperty('sent_ids', JSON.stringify([...sent]));
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'checkNewLeads')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('checkNewLeads').timeBased().everyMinutes(1).create();
+  checkNewLeads();
+}
+
+function getSent_() {
+  const raw = PropertiesService.getScriptProperties().getProperty('sent_ids');
+  return new Set(raw ? JSON.parse(raw) : []);
+}
+
+function checkNewLeads() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) return;
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const sent = getSent_();
+    const rows = SpreadsheetApp.openById(SHEET_ID).getSheets()[0]
+      .getDataRange().getDisplayValues();
+    if (rows.length < 2) return;
+    const h = rows[0].map(s => String(s).trim());
+    const col = name => h.indexOf(name);
+    const findCol = words => h.findIndex(x => words.some(w => x.toLowerCase().includes(w)));
+
+    const iId = col('id'), iTime = col('created_time'), iCamp = col('campaign_id');
+    const iName = col('vollständiger_name'), iMail = col('e-mail-adresse');
+    const iPhone = col('telefonnummer'), iZip = col('postleitzahl');
+    const iSvc = col('?welche_arbeiten_benötigen_sie');
+    const iMsg = findCol(['nachricht', 'message', 'details', 'beschreib']);
+
+    const get = (r, i) => (i >= 0 && r[i] != null ? String(r[i]).trim() : '');
+
+    for (let n = 1; n < rows.length; n++) {
+      const r = rows[n];
+      const id = get(r, iId);
+      if (!id || sent.has(id)) continue;
+      if (get(r, iCamp) !== CAMPAIGN_ID) continue;
+      if (r.join(' ').toLowerCase().includes('test lead')) continue;
+
+      const name = get(r, iName);
+      const phone = get(r, iPhone).replace(/^p:/, '');
+      const email = get(r, iMail);
+      const service = get(r, iSvc).replace(/_/g, ' ');
+      const zip = get(r, iZip).replace(/^z:/, '');
+      const details = get(r, iMsg);
+      let received = '';
+      const t = get(r, iTime);
+      if (t) {
+        const d = new Date(t);
+        received = isNaN(d) ? t : Utilities.formatDate(d, TZ, 'yyyy-MM-dd, HH:mm');
+      }
+
+      const lines = [
+        ['Name', name], ['Phone', phone], ['Email', email], ['Service', service],
+        ['Location / ZIP', zip], ['Details', details], ['Received', received]
+      ].filter(([, v]) => v).map(([k, v]) => '- ' + k + ': ' + v);
+
+      const subject = 'New Lead – Facility Masters | ' + service + ' | ' + name;
+      const body =
+        'Hello Facility Masters team,\n\n' +
+        'A new lead has just come in from our Meta campaign.\n\n' +
+        lines.join('\n') + '\n\n' +
+        'Please contact the customer as soon as possible. A fast response, ideally within one hour, greatly improves the chance of winning the job.\n\n' +
+        'Best regards,\nMiza Media';
+
+      GmailApp.sendEmail(RECIPIENTS, subject, body);
+      sent.add(id);
+      props.setProperty('sent_ids', JSON.stringify([...sent]));
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
