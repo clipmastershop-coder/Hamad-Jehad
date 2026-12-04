@@ -5,7 +5,7 @@
  * Checks the sheet every minute and emails each new lead once.
  */
 
-const RECIPIENTS = 'Kontakt@facility-masters.de, jobboostj@gmail.com, Jehadh1994@gmail.com';
+const RECIPIENTS = 'Kontakt@facility-masters.de, jobboostj@gmail.com, Jehadh1994@gmail.com, M.e.g.t_2010@hotmail.com';
 const CAMPAIGN_ID = 'c:120252457769690190';
 const TZ = 'Europe/Berlin';
 const SHEET_ID = '1j4B4jPsTpewHI3DoYc0vC6LwHwpgRLdS5dkhQaPp4m4';
