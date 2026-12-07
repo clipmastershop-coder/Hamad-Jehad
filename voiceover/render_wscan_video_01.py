@@ -120,7 +120,13 @@ def loyalty_card(w, stamps=3):
     return c
 
 # Scene boundaries aligned to the Eva voiceover word timings
-S = [0.0, 4.0, 6.9, 11.1, 14.6, 21.8, 26.9, 32.4, 37.95, 45.0]
+# Eva sentences (start, end) in the source take, re-placed with even pauses so speech spans 0.3s-44.2s
+SEG = [(0.0, 3.69), (4.156, 6.536), (7.001, 10.786), (11.25, 14.419), (14.826, 21.571),
+       (22.036, 26.691), (27.028, 32.159), (32.624, 37.813), (38.103, 42.678)]
+_g = (44.2 - 0.3 - sum(e - a for a, e in SEG)) / 8
+P = [0.3]
+for a, e in SEG[:-1]: P.append(P[-1] + (e - a) + _g)
+S = [0.0] + [p - 0.2 for p in P[1:]] + [45.0]
 
 def scene1(b, t, T):
     bg_night(b, t); d = ImageDraw.Draw(b)
@@ -175,25 +181,25 @@ def scene4(b, t, T):
     paste(b, p, W / 2 + 100, 850, 1.0, 0.95 + 0.05 * seg(t, 0, T))
     paste(b, getcard('cust', 620), 210, 1080, seg(t, 0, 0.4))
     text_c(d, 220, 'No app download.', F_MED, WHITE, seg(t, 0.2, 0.7))
-    text_c(d, 290, 'No phone number needed.', F_MED, WHITE, seg(t, 1.4, 1.9))
+    text_c(d, 290, 'No phone number needed.', F_MED, WHITE, seg(t, 1.85, 2.35))
     caption(b, 'NO APP. NO PHONE NUMBER.', t)
 
 def scene5(b, t, T):
     bg_night(b, t); d = ImageDraw.Draw(b)
     p = phone(); pd = ImageDraw.Draw(p)
-    mv = seg(t, 3.2, 4.6)
+    mv = seg(t, 3.6, 5.0)
     p.alpha_composite(loyalty_card(440, 3), (40, int(200 + 520 * mv)))
     if mv < 0.05:
-        press = 1 - 0.08 * math.sin(math.pi * seg(t, 2.4, 3.1))
+        press = 1 - 0.08 * math.sin(math.pi * seg(t, 3.1, 3.6))
         bw, bh = 380 * press, 100 * press
         pd.rounded_rectangle((260 - bw / 2, 720 - bh / 2, 260 + bw / 2, 720 + bh / 2), 50, fill=NAVY)
         tw = pd.textlength('ADD TO WALLET', font=F_SM); pd.text((260 - tw / 2, 700), 'ADD TO WALLET', font=F_SM, fill=TURQ)
     pd.rounded_rectangle((30, 880, 490, 1000), 24, fill=(220, 228, 232))
     pd.text((60, 915), 'Wallet', font=F_MED, fill=NAVY)
-    if t > 4.6:
+    if t > 5.0:
         pd.text((300, 925), 'Saved', font=F_SM, fill=TURQ)
     paste(b, p, W / 2 + 140, 860)
-    paste(b, getcard('h_cust', 560), 230, 1040, seg(t, 4.0, 4.8))
+    paste(b, getcard('h_cust', 560), 230, 1040, seg(t, 4.4, 5.2))
     caption(b, 'RIGHT IN THEIR PHONE WALLET', t)
 
 def scene6(b, t, T):
@@ -205,8 +211,8 @@ def scene6(b, t, T):
         ph = ((t * 0.7) + k / 3) % 1; r = 120 + 520 * ph
         od.ellipse((540 - r, 830 - r, 540 + r, 830 + r), outline=TURQ + (int(200 * (1 - ph)),), width=6)
     b.alpha_composite(ov)
-    paste(b, getcard('cust', 520), -100 + 520 * seg(t, 0, 2.6), 1030)
-    a = seg(t, 2.6, 3.1)
+    paste(b, getcard('cust', 520), -100 + 520 * seg(t, 0, 3.2), 1030)
+    a = seg(t, 3.4, 3.9)
     n = Image.new('RGBA', (940, 200), (0, 0, 0, 0)); nd = ImageDraw.Draw(n)
     nd.rounded_rectangle((0, 0, 939, 199), 36, fill=WHITE)
     n.alpha_composite(ICON.resize((100, 93)), (30, 52))
@@ -217,7 +223,7 @@ def scene6(b, t, T):
 
 def scene7(b, t, T):
     bg_night(b, t); d = ImageDraw.Draw(b)
-    sw = seg(t, 2.3, 2.9)
+    sw = seg(t, 2.0, 2.6)
     p = phone(); pd = ImageDraw.Draw(p)
     pd.rounded_rectangle((40, 220, 480, 560), 30, fill=NAVY)
     pd.text((80, 260), 'YOUR SPECIAL', font=F_MED, fill=YEL); pd.text((80, 320), 'OFFER', font=F_MED, fill=YEL)
@@ -234,7 +240,7 @@ def scene7(b, t, T):
         dd.text((30, 90), 'Returning visits', font=F_XS, fill=GRAY)
         vals = [0.3, 0.42, 0.5, 0.66, 0.8, 0.95]
         for i, v in enumerate(vals):
-            hgt = 360 * v * seg(t, 2.9 + i * 0.12, 3.6 + i * 0.12)
+            hgt = 360 * v * seg(t, 2.6 + i * 0.12, 3.3 + i * 0.12)
             dd.rounded_rectangle((40 + i * 78, 580 - hgt, 90 + i * 78, 580), 10, fill=TURQ if i < 5 else YEL)
         paste(b, db, W / 2 + 900 * (1 - sw) + 250, 760, sw)
     caption(b, 'BRING THEM BACK', t)
@@ -255,15 +261,17 @@ def scene9(b, t, T):
     c = loyalty_card(640, 10)
     paste(b, c, W / 2, 1010, seg(t, 0.8, 1.5))
     paste(b, QR.resize((190, 190)), W / 2, 1340, seg(t, 1.2, 1.8))
-    text_c(d, 1530, 'BRING YOUR CUSTOMERS BACK', font(FB, 60), NAVY, seg(t, 1.8, 2.4))
-    text_c(d, 1630, 'WScan — Loyalty, One Scan Away.', F_MED, TURQ, seg(t, 2.4, 3.0))
+    text_c(d, 1530, 'BRING YOUR CUSTOMERS BACK', font(FB, 60), NAVY, seg(t, 1.0, 1.6))
+    text_c(d, 1630, 'WScan — Loyalty, One Scan Away.', F_MED, TURQ, seg(t, 1.9, 2.5))
     fade = seg(t, T - 0.8, T)
     if fade > 0:
         ov = Image.new('RGBA', b.size, WHITE + (int(255 * fade),)); b.alpha_composite(ov)
 
 SCENES = [scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8, scene9]
+_parts = ''.join(f'[1:a]atrim={max(0, a - 0.05):.3f}:{e + 0.12:.3f},asetpts=PTS-STARTPTS,adelay={int((p - 0.05 if a > 0 else p) * 1000)}:all=1[s{i}];' for i, ((a, e), p) in enumerate(zip(SEG, P)))
+AF = _parts + ''.join(f'[s{i}]' for i in range(9)) + 'amix=inputs=9:normalize=0,apad,atrim=0:45[a]'
 cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-       '-i', AUDIO, '-filter_complex', '[1:a]apad,atrim=0:45,afade=t=out:st=44:d=1[a]', '-map', '0:v', '-map', '[a]',
+       '-i', AUDIO, '-filter_complex', AF, '-map', '0:v', '-map', '[a]',
        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k',
        '-t', '45', '-movflags', '+faststart', OUT]
 PREV = [float(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else None
