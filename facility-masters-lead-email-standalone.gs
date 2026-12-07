@@ -10,24 +10,23 @@ const CAMPAIGN_ID = 'c:120252457769690190';
 const TZ = 'Europe/Berlin';
 const SHEET_ID = '1j4B4jPsTpewHI3DoYc0vC6LwHwpgRLdS5dkhQaPp4m4';
 
-// Leads already handled before this script — never emailed again.
-const ALREADY_HANDLED = [
-  'l:935677152846365', 'l:1182712704335522', 'l:3180296562304844',
-  'l:1870187774499054', 'l:1794280954982745', 'l:2050053979042895',
-  'l:1375291299011788', 'l:1461779705500016', 'l:1716801760125137',
-  'l:1853661365720360'
-];
-
+// setup(): marks every lead already in the sheet as handled (never emailed),
+// removes any old trigger of this project, and starts the 1-minute check.
 function setup() {
   const props = PropertiesService.getScriptProperties();
   const sent = getSent_();
-  ALREADY_HANDLED.forEach(id => sent.add(id));
+  const rows = SpreadsheetApp.openById(SHEET_ID).getSheets()[0]
+    .getDataRange().getDisplayValues();
+  const iId = rows[0].map(x => String(x).trim()).indexOf('id');
+  for (let n = 1; n < rows.length; n++) {
+    const id = String(rows[n][iId] || '').trim();
+    if (id) sent.add(id);
+  }
   props.setProperty('sent_ids', JSON.stringify([...sent]));
   ScriptApp.getProjectTriggers()
     .filter(t => t.getHandlerFunction() === 'checkNewLeads')
     .forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('checkNewLeads').timeBased().everyMinutes(1).create();
-  checkNewLeads();
 }
 
 function getSent_() {
