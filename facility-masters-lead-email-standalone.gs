@@ -7,20 +7,25 @@
 
 const RECIPIENTS = 'Kontakt@facility-masters.de, jobboostj@gmail.com, Jehadh1994@gmail.com, M.e.g.t_2010@hotmail.com';
 const TZ = 'Europe/Berlin';
-const SHEET_ID = '1wdPiLQOt9aI-W-Q7yT8pOmRy6jhsSvFZEchqBkSUT6s';
+const SHEET_IDS = [
+  '1j4B4jPsTpewHI3DoYc0vC6LwHwpgRLdS5dkhQaPp4m4', // old sheet (MASTERS)
+  '1wdPiLQOt9aI-W-Q7yT8pOmRy6jhsSvFZEchqBkSUT6s'  // new sheet (facilityyyy)
+];
 
 // setup(): marks every lead already in the sheet as handled (never emailed),
 // removes any old trigger of this project, and starts the 1-minute check.
 function setup() {
   const props = PropertiesService.getScriptProperties();
   const sent = getSent_();
-  const rows = SpreadsheetApp.openById(SHEET_ID).getSheets()[0]
-    .getDataRange().getDisplayValues();
-  const iId = rows[0].map(x => String(x).trim()).indexOf('id');
-  for (let n = 1; n < rows.length; n++) {
-    const id = String(rows[n][iId] || '').trim();
-    if (id) sent.add(id);
-  }
+  SHEET_IDS.forEach(sheetId => {
+    const rows = SpreadsheetApp.openById(sheetId).getSheets()[0]
+      .getDataRange().getDisplayValues();
+    const iId = rows[0].map(x => String(x).trim()).indexOf('id');
+    for (let n = 1; n < rows.length; n++) {
+      const id = String(rows[n][iId] || '').trim();
+      if (id) sent.add(id);
+    }
+  });
   props.setProperty('sent_ids', JSON.stringify([...sent]));
   ScriptApp.getProjectTriggers()
     .filter(t => t.getHandlerFunction() === 'checkNewLeads')
@@ -39,7 +44,14 @@ function checkNewLeads() {
   try {
     const props = PropertiesService.getScriptProperties();
     const sent = getSent_();
-    const rows = SpreadsheetApp.openById(SHEET_ID).getSheets()[0]
+    SHEET_IDS.forEach(sheetId => checkSheet_(sheetId, sent, props));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function checkSheet_(sheetId, sent, props) {
+    const rows = SpreadsheetApp.openById(sheetId).getSheets()[0]
       .getDataRange().getDisplayValues();
     if (rows.length < 2) return;
     const h = rows[0].map(s => String(s).trim());
@@ -90,7 +102,4 @@ function checkNewLeads() {
       sent.add(id);
       props.setProperty('sent_ids', JSON.stringify([...sent]));
     }
-  } finally {
-    lock.releaseLock();
-  }
 }
