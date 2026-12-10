@@ -9,7 +9,7 @@ const RECIPIENTS = 'Kontakt@facility-masters.de, jobboostj@gmail.com, Jehadh1994
 const TZ = 'Europe/Berlin';
 
 // WhatsApp via CallMeBot: put the APIKEY from the bot here. Empty = WhatsApp off.
-const WA_PHONE = '+4734939869';
+const WA_PHONE = '+46734939869';
 const WA_APIKEY = '';
 const SHEET_IDS = [
   '1j4B4jPsTpewHI3DoYc0vC6LwHwpgRLdS5dkhQaPp4m4', // old sheet (MASTERS)
