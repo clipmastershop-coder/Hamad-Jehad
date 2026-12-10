@@ -7,7 +7,7 @@
 
 const RECIPIENTS = 'Kontakt@facility-masters.de, jobboostj@gmail.com, Jehadh1994@gmail.com, M.e.g.t_2010@hotmail.com';
 const TZ = 'Europe/Berlin';
-const SHEET_ID = '1j4B4jPsTpewHI3DoYc0vC6LwHwpgRLdS5dkhQaPp4m4';
+const SHEET_ID = '1wdPiLQOt9aI-W-Q7yT8pOmRy6jhsSvFZEchqBkSUT6s';
 
 // setup(): marks every lead already in the sheet as handled (never emailed),
 // removes any old trigger of this project, and starts the 1-minute check.
