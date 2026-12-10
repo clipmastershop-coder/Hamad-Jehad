@@ -7,6 +7,10 @@
 
 const RECIPIENTS = 'Kontakt@facility-masters.de, jobboostj@gmail.com, Jehadh1994@gmail.com, M.e.g.t_2010@hotmail.com';
 const TZ = 'Europe/Berlin';
+
+// WhatsApp via CallMeBot: put the APIKEY from the bot here. Empty = WhatsApp off.
+const WA_PHONE = '+46734939869';
+const WA_APIKEY = '';
 const SHEET_IDS = [
   '1j4B4jPsTpewHI3DoYc0vC6LwHwpgRLdS5dkhQaPp4m4', // old sheet (MASTERS)
   '1wdPiLQOt9aI-W-Q7yT8pOmRy6jhsSvFZEchqBkSUT6s'  // new sheet (facilityyyy)
@@ -99,7 +103,21 @@ function checkSheet_(sheetId, sent, props) {
         'Best regards,\nMiza Media';
 
       GmailApp.sendEmail(RECIPIENTS, subject, body, { name: 'MIZA MEDIA' });
+      sendWhatsApp_('New Lead – Facility Masters\n\n' + lines.join('\n'));
       sent.add(id);
       props.setProperty('sent_ids', JSON.stringify([...sent]));
     }
+}
+
+function sendWhatsApp_(text) {
+  if (!WA_APIKEY) return;
+  try {
+    const url = 'https://api.callmebot.com/whatsapp.php'
+      + '?phone=' + encodeURIComponent(WA_PHONE)
+      + '&text=' + encodeURIComponent(text)
+      + '&apikey=' + encodeURIComponent(WA_APIKEY);
+    UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+  } catch (e) {
+    console.log('WhatsApp failed: ' + e);
+  }
 }
