@@ -6,7 +6,6 @@
  */
 
 const RECIPIENTS = 'Kontakt@facility-masters.de, jobboostj@gmail.com, Jehadh1994@gmail.com, M.e.g.t_2010@hotmail.com';
-const CAMPAIGN_ID = 'c:120252457769690190';
 const TZ = 'Europe/Berlin';
 const SHEET_ID = '1j4B4jPsTpewHI3DoYc0vC6LwHwpgRLdS5dkhQaPp4m4';
 
@@ -47,10 +46,10 @@ function checkNewLeads() {
     const col = name => h.indexOf(name);
     const findCol = words => h.findIndex(x => words.some(w => x.toLowerCase().includes(w)));
 
-    const iId = col('id'), iTime = col('created_time'), iCamp = col('campaign_id');
+    const iId = col('id'), iTime = col('created_time');
     const iName = col('vollständiger_name'), iMail = col('e-mail-adresse');
     const iPhone = col('telefonnummer'), iZip = col('postleitzahl');
-    const iSvc = col('?welche_arbeiten_benötigen_sie');
+    const iSvc = findCol(['welche_arbeiten']);
     const iMsg = findCol(['nachricht', 'message', 'details', 'beschreib']);
 
     const get = (r, i) => (i >= 0 && r[i] != null ? String(r[i]).trim() : '');
@@ -59,7 +58,6 @@ function checkNewLeads() {
       const r = rows[n];
       const id = get(r, iId);
       if (!id || sent.has(id)) continue;
-      if (get(r, iCamp) !== CAMPAIGN_ID) continue;
       if (r.join(' ').toLowerCase().includes('test lead')) continue;
 
       const name = get(r, iName);
