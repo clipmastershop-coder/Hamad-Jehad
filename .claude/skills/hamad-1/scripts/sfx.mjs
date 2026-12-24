@@ -1,0 +1,10 @@
+import fs from 'fs';const R=48000,N=R*39,b=new Float32Array(N);let s=7;const rnd=()=>((s=(s*16807)%2147483647)/2147483647)*2-1;const G=.42;
+const add=(t,i,v)=>{const k=(t*R|0)+i;if(k>=0&&k<N)b[k]+=v*G};
+export const pop=(t,f=520,g=.4)=>{for(let i=0;i<R*.12;i++){const x=i/R;add(t,i,g*Math.sin(2*Math.PI*(f*x+900*x*x))*Math.exp(-x*38))}};
+const whoosh=(t,d=.5,g=.9)=>{let l=0,l2=0;for(let i=0;i<R*d;i++){const p=i/(R*d),a=.02+.18*Math.sin(Math.PI*p);l+=a*(rnd()-l);l2+=a*(l-l2);add(t,i,g*2.6*l2*Math.sin(Math.PI*p)**2)}};
+const thud=(t,g=.9)=>{for(let i=0;i<R*.35;i++){const x=i/R;add(t,i,g*Math.sin(2*Math.PI*(50*x+5*(1-Math.exp(-x*18))))*Math.exp(-x*11))}};
+const buzz=t=>{for(let k=0;k<2;k++)for(let i=0;i<R*.13;i++){const x=i/R;add(t+k*.19,i,.4*Math.sign(Math.sin(2*Math.PI*155*x))*.4*Math.sin(Math.PI*i/(R*.13)))}};
+const ding=(t,g=.28)=>{for(const [f,o] of [[880,0],[1318,.09]])for(let i=0;i<R*.6;i++){const x=i/R;add(t+o,i,g*Math.sin(2*Math.PI*f*x)*Math.exp(-x*8))}};
+const click=t=>{for(let i=0;i<R*.03;i++)add(t,i,.5*rnd()*Math.exp(-i/R*220))};
+const E=JSON.parse(fs.readFileSync('events.json'));const F={pop,whoosh,thud,buzz,ding,click};for(const [k,...a] of E)F[k](...a);
+const o=Buffer.alloc(44+N*2);o.write('RIFF',0);o.writeUInt32LE(36+N*2,4);o.write('WAVEfmt ',8);o.writeUInt32LE(16,16);o.writeUInt16LE(1,20);o.writeUInt16LE(1,22);o.writeUInt32LE(R,24);o.writeUInt32LE(R*2,28);o.writeUInt16LE(2,32);o.writeUInt16LE(16,34);o.write('data',36);o.writeUInt32LE(N*2,40);for(let i=0;i<N;i++)o.writeInt16LE(Math.max(-1,Math.min(1,b[i]))*32000|0,44+i*2);fs.writeFileSync('assets/sfx.wav',o);
