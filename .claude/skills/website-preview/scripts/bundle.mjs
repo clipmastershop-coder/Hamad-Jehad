@@ -5,7 +5,7 @@ import { extname, join } from 'node:path'
 
 const [site, out] = process.argv.slice(2)
 if (!site || !out) { console.error('Usage: bundle.mjs <site-dir> <out.html>'); process.exit(2) }
-const MIME = { '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.avif': 'image/avif', '.ico': 'image/x-icon', '.woff2': 'font/woff2' }
+const MIME = { '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.avif': 'image/avif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' }
 const missing = []
 const data = (path) => {
   const file = join(site, path)
