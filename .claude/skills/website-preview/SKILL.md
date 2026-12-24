@@ -1,11 +1,11 @@
 ---
 name: website-preview
-description: Build an unofficial website preview for one prospective client, check it on phone and desktop, optionally publish it to Vercel, and draft an outreach message for review. Use when the user asks for a website preview, demo or concept for a business they want to win as a client, or says "معاينة موقع", "معاينة لعميل محتمل", "موقع تجريبي لشركة" or "جهز موقع لشركة". Not for this repository's own store or for a client's live website.
+description: Design and build an attractive, unofficial website preview for one prospective client from its own logo, colours and photos, check it on every screen size, optionally publish it to Vercel, and draft an outreach message for review. Use when the user asks for a website preview, demo or concept for a business they want to win as a client, asks to redesign or improve such a preview, or says "معاينة موقع", "معاينة لعميل محتمل", "موقع تجريبي لشركة" or "جهز موقع لشركة". Not for this repository's own store or for a client's live website.
 ---
 
 # Website preview for a prospective client
 
-One business at a time: pick → verify facts → build → check → (publish) → draft message.
+One business at a time: pick → verify facts → identity → design and build → check and judge → (publish) → draft message.
 Reply in the user's language. Results are a correct, working preview and a draft; never promise replies or sales.
 
 ## Rules
@@ -21,8 +21,8 @@ Reply in the user's language. Results are a correct, working preview and a draft
 
 `SKILL_DIR` is this folder. Work goes in `.website-previews/` at the repository root, which is git-ignored because it holds other businesses' contact details.
 
-1. Ask only for what is missing: the business (or a sector and city), and the sender's name and email for the message. Never use the upstream author's identity.
-2. Run `python3 SKILL_DIR/scripts/setup.py`. It downloads the generator at a reviewed commit, removes the author's name and outreach workflow, and builds the template. First run takes under a minute; later runs return at once.
+1. Ask only for what is missing: the business (or a sector and city; "no website" is a valid brief, confirmed by search and the business's booking page), and the sender's name and email for the message. Never use the upstream author's identity.
+2. Only if you will use the bundled electrician template (see step 3): run `python3 SKILL_DIR/scripts/setup.py`. It downloads the generator at a reviewed commit, removes the author's name and outreach workflow, and builds the template. First run takes under a minute; later runs return at once.
 3. Read `.website-previews/log.csv` if it exists. In a cloud session it does not survive, so ask the user for their last copy if they have contacted businesses before. Skip any domain already in it.
 
 ## 1. Pick the business
@@ -34,20 +34,27 @@ If the user gave no business, search the web for the sector and city, open real 
 Create `.website-previews/<domain>/business-brief.md`:
 
 - Name, phone, email, street, city, postcode, services: each with its source URL, or "not found".
-- Brand color as `#RRGGBB` and where it came from.
+- Opening hours, booking link, social accounts, ratings and a few real reviews with name, date and source.
+- Identity: logo, own photos, main and accent colour, style of lettering, and where each came from.
 - Two problems actually seen, on phone (390px) and desktop, with screenshots (Playwright is available).
 - The business's own contact form or public enquiries address.
 
 If the site cannot be opened, say so and ask the user for the information or screenshots. Do not write observations from memory.
 
-## 3. Build
+## 3. Design and build
 
-The bundled template is **English and for electricians only**, and lists services such as EV charging and rewiring.
+**Default: a one-page site designed for this business.** Read [references/design.md](references/design.md) and follow it: identity from the logo, matching type, real photos, a composition of its own, calm scrolling. Work in `.website-previews/<domain>/site/` (`index.html`, `base.css`, `style.css`, `app.js`, `img/`, `fonts/`) in the language of its customers.
+
+Always include `<meta name="robots" content="noindex, nofollow">`, a `robots.txt`, a `vercel.json` sending `X-Robots-Tag: noindex`, and a visible notice in an element with `role="note"` ("unofficial", "inofficiellt", "inoffiziell" or "غير رسمي"). If a button leads to a demo and not to the business, the notice says so.
+
+Tools, all in `SKILL_DIR/scripts/`: `identity.py` (colours, logo cut-out), `fonts.mjs` (compare and save fonts), `photos.py` (free photos), `bundle.mjs <site> <name>-preview.html` (one file the user can open on a phone).
+
+**The bundled multi-page template** is English and for electricians only. Use it only when the user asks for it or needs many pages in that trade; it cannot match a brand.
 
 - **Electrician, English:** compare the template's services to the brief. If it lists one the business does not offer, make a variant.
-- **Any other sector, language, or service list:** make a variant. Copy `engine/templates/electrician` (without `node_modules` and `dist`) to `engine/templates/<variant>`, add it to `TEMPLATES` in `engine/tools/quick_site.py`, then rewrite the copy in `src/site.js`, `src/content/`, `src/pages/`, `src/components/` and `index.html`, and replace unsuitable images. `create` substitutes the literal `Your Company` in `index.html`, so keep it there. For Arabic also set `lang="ar" dir="rtl"`, load an Arabic font, fix left/right classes and arrow icons, and write the notice as "تصور تصميم غير رسمي" so the check recognises it. Then run `python3 tools/quick_site.py prepare --template <variant>`.
+- **A larger site close to the bundled one:** make a variant. Copy `engine/templates/electrician` (without `node_modules` and `dist`) to `engine/templates/<variant>`, add it to `TEMPLATES` in `engine/tools/quick_site.py`, then rewrite the copy in `src/site.js`, `src/content/`, `src/pages/`, `src/components/` and `index.html`, and replace unsuitable images. `create` substitutes the literal `Your Company` in `index.html`, so keep it there. For Arabic also set `lang="ar" dir="rtl"`, load an Arabic font, fix left/right classes and arrow icons, and write the notice as "تصور تصميم غير رسمي" so the check recognises it. Then run `python3 tools/quick_site.py prepare --template <variant>`.
 
-Run from `.website-previews/engine`, omitting options with no verified value (phone or email is required):
+For the template, run from `.website-previews/engine`, omitting options with no verified value (phone or email is required):
 
 ```
 python3 tools/quick_site.py create --template electrician --name "…" --phone "…" --email "…" --street "…" --city "…" --zip "…" --theme-color "#2563eb"
@@ -61,7 +68,9 @@ The JSON output's `site` is the finished folder. "Template needs preparation" me
 node SKILL_DIR/scripts/check.mjs "<site>" --name "…" --phone "…" --email "…" --out .website-previews/<domain>/check
 ```
 
-It visits every internal page on both sizes and lists problems. Fix them all, then look at `phone.png` and `desktop.png` yourself, and read the copy against the brief: the script cannot tell whether a claim is true. Send the user both screenshots.
+It visits every internal page on phone and desktop, then the front page at ten sizes from 320 to 1920. Fix every **problem**. Look at every **hint** and fix it or know why it is fine. Then look at `sizes.png` (all first screens) and the `full-*.png` images, answer the five questions at the end of design.md, and read the copy against the brief: the script cannot judge beauty or truth. Click the booking and other outside links once.
+
+Send the user the bundled HTML file with one desktop and one phone screenshot. These sizes are simulated in Chromium; suggest a look on their own phone.
 
 Report the local path, what was verified, and what still needs their eye. **Stop here unless they asked to publish.**
 
