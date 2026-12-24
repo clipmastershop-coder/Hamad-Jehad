@@ -15,3 +15,6 @@ data/*.db-shm
 # الملفات الرقمية الحقيقية (PDF/ZIP) — لا تُرفع على GitHub، تُوضع مباشرة على السيرفر
 private/digital-products/*
 !private/digital-products/.gitkeep
+
+# معاينات مواقع العملاء المحتملين (مهارة website-preview) — بيانات شركات، لا تُرفع
+.website-previews/
