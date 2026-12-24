@@ -1,5 +1,6 @@
 ---
 name: remotion-saas
+disable-model-invocation: true
 description: Build an app with Remotion
 version: 4.0.551
 ---

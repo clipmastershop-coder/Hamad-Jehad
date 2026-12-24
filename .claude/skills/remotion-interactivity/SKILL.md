@@ -1,5 +1,6 @@
 ---
 name: remotion-interactivity
+disable-model-invocation: true
 description: Structure markup so it becomes editable in Remotion Studio
 version: 4.0.551
 ---

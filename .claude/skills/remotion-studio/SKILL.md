@@ -1,5 +1,6 @@
 ---
 name: remotion-studio
+disable-model-invocation: true
 description: Preview and edit your video
 version: 4.0.551
 ---

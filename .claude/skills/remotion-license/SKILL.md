@@ -1,5 +1,6 @@
 ---
 name: remotion-license
+disable-model-invocation: true
 description: Learn about Remotion's License and buy a Company License
 version: 4.0.551
 ---

@@ -1,5 +1,6 @@
 ---
 name: remotion-upgrade
+disable-model-invocation: true
 description: Upgrade Remotion and skills
 version: 4.0.551
 ---

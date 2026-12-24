@@ -1,5 +1,6 @@
 ---
 name: remotion-multimedia
+disable-model-invocation: true
 description: Interacting with Mediabunny
 version: 4.0.551
 ---

@@ -1,5 +1,6 @@
 ---
 name: ai-prompt-research
+disable-model-invocation: true
 description: Generate realistic questions about a market, how ChatGPT answers them, and which sites get cited in the answers. Use when the user asks what people ask AI about their niche, wants prompt ideas, or wants to know where their brand is missing before choosing prompts to track. Research only; it never saves tracking or starts recurring checks.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: remotion-docs
+disable-model-invocation: true
 description: Search Remotion documentation
 version: 4.0.551
 ---

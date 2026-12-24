@@ -1,5 +1,6 @@
 ---
 name: remotion-elements
+disable-model-invocation: true
 description: Find and import elements other people have shared
 version: 4.0.551
 ---
