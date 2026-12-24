@@ -21,7 +21,7 @@ Reply in the user's language. Results are a correct, working preview and a draft
 
 `SKILL_DIR` is this folder. Work goes in `.website-previews/` at the repository root, which is git-ignored because it holds other businesses' contact details.
 
-1. Ask only for what is missing: the business (or a sector and city), and the sender's name and email for the message. Never use the upstream author's identity.
+1. Ask only for what is missing: the business (or a sector and city; "no website" is a valid brief, confirmed by search and the business's booking page), and the sender's name and email for the message. Never use the upstream author's identity.
 2. Run `python3 SKILL_DIR/scripts/setup.py`. It downloads the generator at a reviewed commit, removes the author's name and outreach workflow, and builds the template. First run takes under a minute; later runs return at once.
 3. Read `.website-previews/log.csv` if it exists. In a cloud session it does not survive, so ask the user for their last copy if they have contacted businesses before. Skip any domain already in it.
 
@@ -45,7 +45,8 @@ If the site cannot be opened, say so and ask the user for the information or scr
 The bundled template is **English and for electricians only**, and lists services such as EV charging and rewiring.
 
 - **Electrician, English:** compare the template's services to the brief. If it lists one the business does not offer, make a variant.
-- **Any other sector, language, or service list:** make a variant. Copy `engine/templates/electrician` (without `node_modules` and `dist`) to `engine/templates/<variant>`, add it to `TEMPLATES` in `engine/tools/quick_site.py`, then rewrite the copy in `src/site.js`, `src/content/`, `src/pages/`, `src/components/` and `index.html`, and replace unsuitable images. `create` substitutes the literal `Your Company` in `index.html`, so keep it there. For Arabic also set `lang="ar" dir="rtl"`, load an Arabic font, fix left/right classes and arrow icons, and write the notice as "تصور تصميم غير رسمي" so the check recognises it. Then run `python3 tools/quick_site.py prepare --template <variant>`.
+- **Small local business in another sector (barber, café, workshop):** usually better to write a one-page static site by hand in the business's language, in `.website-previews/<domain>/site/`: real services and prices, a clear call or booking button, an original design rather than stock photos. Include `noindex`, a `vercel.json` with the `X-Robots-Tag` header, and a visible notice in an element with `role="note"`. The check below works on it unchanged.
+- **A larger site close to the bundled one:** make a variant. Copy `engine/templates/electrician` (without `node_modules` and `dist`) to `engine/templates/<variant>`, add it to `TEMPLATES` in `engine/tools/quick_site.py`, then rewrite the copy in `src/site.js`, `src/content/`, `src/pages/`, `src/components/` and `index.html`, and replace unsuitable images. `create` substitutes the literal `Your Company` in `index.html`, so keep it there. For Arabic also set `lang="ar" dir="rtl"`, load an Arabic font, fix left/right classes and arrow icons, and write the notice as "تصور تصميم غير رسمي" so the check recognises it. Then run `python3 tools/quick_site.py prepare --template <variant>`.
 
 Run from `.website-previews/engine`, omitting options with no verified value (phone or email is required):
 

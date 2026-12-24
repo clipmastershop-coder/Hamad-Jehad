@@ -52,7 +52,7 @@ await Promise.all([['phone', { width: 390, height: 844 }], ['desktop', { width: 
       return {
         text: document.body.innerText,
         robots: document.querySelector('meta[name=robots]')?.content || '',
-        notice: !!document.querySelector('[role=note]')?.innerText.match(/unofficial|غير رسمي/i),
+        notice: !!document.querySelector('[role=note]')?.innerText.match(/unofficial|inofficiell|inoffiziell|غير رسمي/i),
         overflow: document.documentElement.scrollWidth - innerWidth,
         broken: [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src),
         links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),
