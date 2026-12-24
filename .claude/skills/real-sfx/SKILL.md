@@ -1,6 +1,6 @@
 ---
 name: real-sfx
-description: Generate real, realistic sound effects (SFX) — foley hits, whooshes, impacts, ambiences, UI/notification sounds, and other non-musical audio — from a text description, using the ElevenLabs sound-effects model. Use this whenever the user wants a sound effect for a video, short-form clip, podcast, app, or game: phrases like "I need a whoosh for this edit", "generate a door slam sound", "add a notification ding", "make me a rain ambience loop", or "give this transition some sfx" should trigger it. Not for music (use a music-generation tool/skill instead) and not for speech/voiceover (use text-to-speech).
+description: "Generate real, realistic sound effects (SFX) — foley hits, whooshes, impacts, ambiences, UI/notification sounds, and other non-musical audio — from a text description, using the ElevenLabs sound-effects model. Use this whenever the user wants a sound effect for a video, short-form clip, podcast, app, or game: phrases like \"I need a whoosh for this edit\", \"generate a door slam sound\", \"add a notification ding\", \"make me a rain ambience loop\", or \"give this transition some sfx\" should trigger it. Not for music (use a music-generation tool/skill instead) and not for speech/voiceover (use text-to-speech)."
 ---
 
 # Real SFX
