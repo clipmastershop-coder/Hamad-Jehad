@@ -13,6 +13,26 @@ Next.js 14 digital store for ClipMaster (Arabic and English, SQLite, Stripe), pl
 - Finish every video or caption with the `verify-reel` skill.
 - Send the caption to publish on its own, separate from cover text, pinned comment and advice.
 
+## Use skills automatically
+The owner describes what they want in plain words and never needs to name a skill. Pick the matching ones, load them before starting, and chain them without asking which to use. Say in one short line which you used. Asking first still applies to spending, publishing, sending and deleting.
+
+| They want | Use, in this order |
+|---|---|
+| Campaign review, bad or expensive results | `meta-ads-analyzer`, then `ad-lead-quality-analyzer` if lead outcomes are known, then `meta-playbook` for the decision |
+| New ads | `customer-research` if the buyer is unclear, `offers` if the offer is weak, `ad-creative`, then always `meta-ad-policy-checker` |
+| Competitors' ads | `اعلان` |
+| Sales page or website text | `copywriting`; page not selling: `cro` |
+| Reel idea or script | `ig-viral` for what works now, `ig-reel`, then `ig-human` |
+| Edit their talking video | `cut-mistakes-ar`, `hamad-1` (or `neon-words` if asked), `real-sfx`, `reel-cover`, `ig-caption`, `verify-reel` |
+| Simple cut, resize, join, sound fix | `ffmpeg-skill` |
+| Video without footage | `hyperframes`; set to a song: `motion-reel`; livelier motion: `effectcraft` |
+| Copy the style of a video they sent | `reverse-any-video` |
+| Caption, carousel, stories, week plan, profile, results | `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan`, `ig-profile`, `ig-audit` |
+| Comments and messages | `ig-reply`, `ig-comment`, `ig-dm` (drafts only) |
+| Long video into short ones | `ig-repurpose` |
+| LinkedIn | `linkedin-skills` |
+| Find salons or prospects, preview site for one | `google-maps-scraper`, `website-preview` |
+
 ## Skills and git
 - New sessions start from the default branch, so a new skill is only reusable once merged there. When you add one, offer the merge.
 - This repository is public. Never commit client data, leads, CVs, phone numbers, private emails or keys.
