@@ -18,3 +18,5 @@ private/digital-products/*
 
 # معاينات مواقع العملاء المحتملين (مهارة website-preview) — بيانات شركات، لا تُرفع
 .website-previews/
+
+*.tsbuildinfo
