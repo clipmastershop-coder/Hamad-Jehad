@@ -23,7 +23,8 @@ Vertical 1080x1920, 30 fps talking-head edit. Approved by the user on 2026-12-24
 - The user rejected: cartoon or drawn art, mirrors and frames that shrink the speaker, thick rounded fonts, flat bright colours, stickers and crosses, and a still face on an empty background.
 
 ## Steps
-1. Work in a scratch folder. Transcribe with word timestamps (ElevenLabs `/v1/speech-to-text`, `scribe_v1`).
+1. Work in a scratch folder. First clean the user's source clip (they adopted this on 2026-12-24 for all their videos) and use the result as the voice and picture source. Audio: `highpass=f=80,afftdn=nr=10:nf=-50:tn=1,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1.2:g=2.5,deesser=i=0.3,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7`. Picture: `hqdn3d=1.5:1.5:4:4`, scale to 1080x1920 with lanczos, mild colour correction for that clip's own cast (the first clip was green: `colorbalance=rm=.03:gm=-.05:bm=.03:gh=-.03,eq=contrast=1.05:saturation=.95:gamma=1.03`), `cas=0.35`. No AI face enhancement. ElevenLabs voice isolation only if noise remains; it costs the user's credits, so ask. Finish the final mix at -14 LUFS.
+   Transcribe with word timestamps (ElevenLabs `/v1/speech-to-text`, `scribe_v1`).
 2. Cut out the speaker: HyperFrames `remove-background` to alpha webm. Check frames zoomed in on a flat colour; clean leftover car seat or hair fringe. `scripts/grade.py` then matches light and fades the lower edge (`assets/cut2.webm` to `assets/man.webm`).
 3. Get footage. Prefer clips the user sends from their own salon, then coverr.co (`scripts/broll.txt` lists those used; find others in its sitemap, its robots.txt disallows `?q=` search). Skip clips watermarked "coverr+". Tell the user which clips are AI-generated.
 4. Fonts: `@fontsource/alexandria` arabic 300, 600 and 700 woff2 into `assets/fonts/`. Logo: ask the user if it is not at hand (`assets/logo.jpg`).
