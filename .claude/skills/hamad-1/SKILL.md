@@ -19,9 +19,10 @@ Vertical 1080x1920, 30 fps talking-head edit. Approved by the user on 2026-12-24
 
 ## Corrections from the user (2026-12-24, second video)
 - When they name this style, keep it as it is: dark studio, gray/red/blue. Do not recolour it to a client's brand or add UI cards, notifications, charts or comment bars; the brand appears as its logo and on the end card.
-- Colour: slightly cool, never an all-yellow picture. Neutralise warm room light on the opening shot, the cutout and every clip.
+- Colour (final choice): natural, look "١ طبيعي". White-balance away any yellow on the opening shot, the cutout and every clip until white objects look white; no colour tint, saturation about .95.
+- Each clip must show what the sentence says (calendar for an appointment, phone for a reminder, counted cash for sales), graded naturally too.
 - Never a plain screen: moving footage behind every phrase, and behind the end card too.
-- Energy: strong hook in the first second, no long pauses between phrases, driving music.
+- Energy: strong hook in the first second, no long pauses between phrases. Music upbeat but quiet in the background, clearly under the voice.
 
 ## Rules
 - The face stays the real footage: no retouching, generation, reshaping or mirroring. Light and colour matching only.
