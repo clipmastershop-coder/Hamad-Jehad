@@ -17,6 +17,12 @@ Vertical 1080x1920, 30 fps talking-head edit. Approved by the user on 2026-12-24
 - **Sound:** original voice, whoosh on cuts, thud on key words, music that starts tense and lifts at the solution, ducked under the voice.
 - **Ending:** ClipMaster logo in white on dark, product name, "الرابط في البايو".
 
+## Corrections from the user (2026-12-24, second video)
+- When they name this style, keep it as it is: dark studio, gray/red/blue. Do not recolour it to a client's brand or add UI cards, notifications, charts or comment bars; the brand appears as its logo and on the end card.
+- Colour: slightly cool, never an all-yellow picture. Neutralise warm room light on the opening shot, the cutout and every clip.
+- Never a plain screen: moving footage behind every phrase, and behind the end card too.
+- Energy: strong hook in the first second, no long pauses between phrases, driving music.
+
 ## Rules
 - The face stays the real footage: no retouching, generation, reshaping or mirroring. Light and colour matching only.
 - Keep recognizable places (such as Riyadh) and other people in framed panels or in cutaways; never composite the speaker as if they were there.
