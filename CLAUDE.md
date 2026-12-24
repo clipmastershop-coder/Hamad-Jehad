@@ -26,6 +26,7 @@ The owner describes what they want in plain words and never needs to name a skil
 | Edit their talking video | `cut-mistakes-ar`, `hamad-1` (or `neon-words` if asked), `real-sfx`, `reel-cover`, `ig-caption`, `verify-reel` |
 | Simple cut, resize, join, sound fix | `ffmpeg-skill` |
 | Video without footage | `hyperframes`; set to a song: `motion-reel`; livelier motion: `effectcraft` |
+| Cinematic website that moves with scrolling | `scroll-craft` with `scroll-film`, `gsap-scrolltrigger`, `alpha-cutout`; video of the site: `frame-capture` |
 | Copy the style of a video they sent | `reverse-any-video` |
 | Caption, carousel, stories, week plan, profile, results | `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan`, `ig-profile`, `ig-audit` |
 | Comments and messages | `ig-reply`, `ig-comment`, `ig-dm` (drafts only) |
