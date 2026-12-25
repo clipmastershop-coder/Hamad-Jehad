@@ -14,6 +14,9 @@ cd "$tmp/out"
 rm -f robots.txt sitemap.xml
 grep -rlE '/_next/|/images/|/icon\.svg' --include='*.html' --include='*.js' --include='*.txt' . |
   xargs sed -i -E 's#(["'"'"' (,\\])/(_next/|images/|icon\.svg)#\1\2#g'
+# Some hosts reserve names that start with an underscore
+grep -rl '_next/' --include='*.html' --include='*.js' --include='*.txt' . | xargs sed -i 's#_next/#assets/#g'
+mv _next assets
 find . -name '*.css' -exec sed -i 's#/_next/static/media/#../media/#g' {} +
 rm -rf "$root/preview"
 cp -r "$tmp/out" "$root/preview"
