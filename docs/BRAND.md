@@ -29,6 +29,7 @@ These come from briefs, not from testing the product. Ask before claiming anythi
 - Vertical 1080x1920. Large clean Arabic words, natural colours, constant smooth camera movement.
 - Music soft and under the voice.
 - **Rejected before:** cartoon or drawn art, photo-animated avatars, thick childish fonts, flat bright colours, a still face on an empty background, frames that shrink the speaker, crowded text.
+- **2026-12-25, for their consultant reels (newest):** they rejected dark or coloured worlds with glowing words behind the head, repeated clips or images, and zooms too small to notice. They asked for a professional consultant look, real footage, professional icons, clearly visible zooms and transitions, better picture, light and voice, a very strong hook, and pauses reviewed. For that brief: no music, sound effects only.
 
 ## Reel structure
 1. A shocking or uncomfortable first line, with no greeting.
