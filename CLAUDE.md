@@ -26,7 +26,14 @@ The owner describes what they want in plain words and never needs to name a skil
 | Edit their talking video | `cut-mistakes-ar`, `hamad-1` (or `neon-words` if asked), `real-sfx`, `reel-cover`, `ig-caption`, `verify-reel` |
 | Simple cut, resize, join, sound fix | `ffmpeg-skill` |
 | Video without footage | `hyperframes`; set to a song: `motion-reel`; livelier motion: `effectcraft` |
-| Website design, colours, fonts, or a site that looks AI-made | `ui-ux-pro-max` |
+| Complete website or landing page | show one still first; then `ui-ux-pro-max`, `motionsites-web-builder`, and `impeccable` or `design-taste-frontend` if present |
+| Website design, colours, fonts, or a site that looks AI-made | `impeccable` or `design-taste-frontend` if present, with `ui-ux-pro-max` |
+| 3D website | `web-3d` |
+| Site not found on Google, or in ChatGPT | `seo-check`, then `schema`; for ChatGPT `ai-seo`; many city or service pages: `programmatic-seo` |
+| Website or blog topics | `content-strategy` |
+| Research a competitor's site, prices, offers | `crawl-site`, then `competitor-profiling` |
+| Why customers hesitate, free gift for leads, testing two versions | `marketing-psychology`, `lead-magnets`, `ab-testing` |
+| Visitor tracking, which channel sells | `analytics`, `attribution` |
 | Cinematic website that moves with scrolling | `ui-ux-pro-max`, then `scroll-craft` with `scroll-film`, `gsap-scrolltrigger`, `alpha-cutout`; video of the site: `frame-capture` |
 | Copy the style of a video they sent | `reverse-any-video` |
 | Caption, carousel, stories, week plan, profile, results | `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan`, `ig-profile`, `ig-audit` |

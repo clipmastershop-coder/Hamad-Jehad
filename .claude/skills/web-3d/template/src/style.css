@@ -1,0 +1,7 @@
+* { box-sizing: border-box; margin: 0 }
+body { font: 18px/1.7 system-ui, sans-serif; background: #eef0f2; color: #16181c; overflow-x: clip }
+.stage { position: fixed; inset: 0; height: 100lvh }
+main { position: relative; pointer-events: none }
+main a, main button { pointer-events: auto }
+section { min-height: 100svh; padding: 12vh 6vw; display: flex; align-items: end }
+h1, h2 { font-size: clamp(40px, 8vw, 112px); line-height: 1.15; text-wrap: balance }
