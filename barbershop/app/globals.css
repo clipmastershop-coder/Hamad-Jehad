@@ -3,7 +3,14 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: #0e0c0a; -webkit-text-size-adjust: 100%; }
+  html {
+    /* Two curves for the whole site: things arriving, and things changing colour */
+    --blade: cubic-bezier(0.22, 1, 0.36, 1);
+    scrollbar-color: #7a5a2e #0e0c0a;
+    scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: #0e0c0a; -webkit-text-size-adjust: 100%;
+  }
+  html:has(dialog[open]) { overflow: hidden; }
+  input { caret-color: #e3c48c; }
   body { @apply bg-soot font-sans text-bone antialiased; overflow-x: clip; font-size: 1.0625rem; line-height: 1.55; }
   h1, h2, h3 { @apply font-display font-normal; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -18,9 +25,9 @@
   /* Buttons: a brass plate held by one pin. The grain is brushed metal; hovering tilts the light across it. */
   .btn {
     @apply relative inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] px-6 text-[1.0625rem] font-semibold;
-    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-position 500ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms, color 200ms;
+    transition: transform 160ms var(--blade), background-position 400ms var(--blade), border-color 160ms ease, color 160ms ease;
   }
-  .btn:active { transform: scale(0.98); }
+  .btn:active { transform: scale(0.97); }
   .btn::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; }
   .btn-brass {
     color: #17110a;
@@ -34,6 +41,9 @@
   .btn-brass::before { background: #4a3314; box-shadow: inset 0 1px 1px #1d1306, 0 1px 0 rgb(255 240 210 / 0.6); }
   .btn-line { border: 1px solid rgb(227 196 140 / 0.45); @apply text-bone; }
   .btn-line::before { background: #be9152; }
+  /* On a brass panel the plate turns dark */
+  .btn-dark { background: #0e0c0a; @apply text-bone; transition: transform 160ms var(--blade), background-color 160ms ease; }
+  .btn-dark::before { background: #be9152; }
   .btn-small { min-height: 44px; padding-inline: 1rem; font-size: 1rem; gap: 0.6rem; }
   .btn-small::before { width: 6px; height: 6px; }
 
@@ -42,6 +52,11 @@
   .field {
     @apply block min-h-[52px] w-full rounded-[3px] border border-smoke bg-soot px-4 py-3 text-[1.0625rem] text-bone;
     transition: border-color 160ms;
+  }
+  select.field {
+    appearance: none; padding-right: 3rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23e3c48c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.500 1.500 5.500 5.500 5.500-5.500'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 1.1rem center;
   }
   .field:focus { @apply border-brass; outline: none; box-shadow: 0 0 0 1px #be9152; }
   .field[aria-invalid="true"] { border-color: #e0876a; }
@@ -54,7 +69,8 @@
   }
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
+  .btn-dark:hover { background: #2b2620; }
   .btn-brass:hover { background-position: 0 0, 0% 0; }
   .btn-line:hover { border-color: #e3c48c; color: #e3c48c; }
   .link:hover { color: #e3c48c; }
@@ -67,11 +83,11 @@
   .hero-photo { object-position: 50% 42%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-photo { animation: settle 1600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .hero-rise { animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-photo { animation: settle 1400ms var(--blade) both; }
+  .hero-rise { animation: rise 700ms var(--blade) both; }
 }
 @keyframes settle { from { transform: scale(1.06); } }
-@keyframes rise { from { transform: translateY(26px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(18px); opacity: 0; } }
 
 /* Phones on their side */
 @media (max-height: 520px) and (orientation: landscape) {
@@ -89,15 +105,15 @@
   .razor-track.is-live .razor-notes { position: absolute; inset: auto 0 0 0; }
   .razor-track.is-live .razor-note {
     grid-area: 1 / 1; opacity: 0; transform: translateY(18px); pointer-events: none;
-    transition: opacity 260ms ease-out, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 160ms ease-out, transform 160ms ease-out; /* leaves quickly */
   }
-  .razor-track.is-live .razor-note.is-on { opacity: 1; transform: none; transition-delay: 120ms; }
+  .razor-track.is-live .razor-note.is-on { opacity: 1; transform: none; transition: opacity 260ms ease-out 100ms, transform 420ms var(--blade) 100ms; }
 }
 
 /* Gallery */
-.gallery-item img { transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 400ms; }
-.gallery-item .cap { transition: opacity 260ms, transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
-@media (hover: hover) {
+.gallery-item img { transition: transform 500ms var(--blade), filter 240ms ease; }
+.gallery-item .cap { transition: opacity 160ms ease, transform 240ms var(--blade); }
+@media (hover: hover) and (pointer: fine) {
   .gallery-item .cap { opacity: 0; transform: translateY(8px); }
   .gallery-item:hover .cap, .gallery-item:focus-visible .cap { opacity: 1; transform: none; }
   .gallery:hover .gallery-item:not(:hover) img { filter: brightness(0.5) saturate(0.7); }
@@ -105,12 +121,41 @@
 }
 
 dialog.lightbox { max-width: none; max-height: none; width: 100vw; height: 100dvh; }
-dialog.lightbox::backdrop { background: #0e0c0a; }
+dialog::backdrop { background: #0e0c0a; }
+
+/* Menu and photo viewer: arrive in 240ms, leave in 160ms, and can be interrupted either way */
+dialog {
+  opacity: 0;
+  transition: opacity 160ms ease-out, transform 160ms ease-out, display 160ms allow-discrete, overlay 160ms allow-discrete;
+}
+dialog.menu { transform: translateY(-10px); }
+dialog.lightbox { transform: scale(0.985); }
+dialog[open] { opacity: 1; transform: none; transition-duration: 240ms; transition-timing-function: var(--blade); }
+@starting-style {
+  dialog[open] { opacity: 0; }
+  dialog.menu[open] { transform: translateY(-10px); }
+  dialog.lightbox[open] { transform: scale(0.985); }
+}
+
+/* The one small celebration: the confirmation plate slides in and the light crosses it once */
+.confirmed { position: relative; overflow: hidden; animation: rise 420ms var(--blade) both; }
+.confirmed::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-100%);
+  background: linear-gradient(105deg, transparent 35%, rgb(255 246 224 / 0.55) 50%, transparent 65%);
+  animation: glint 1100ms 260ms cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+@keyframes glint { to { transform: translateX(100%); } }
+.confirmed > * { position: relative; }
 
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
+  /* Fades and colour stay, because they explain what changed. Movement goes. */
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, display, overlay !important;
+  }
+  .btn:active, dialog, dialog[open] { transform: none; }
 }

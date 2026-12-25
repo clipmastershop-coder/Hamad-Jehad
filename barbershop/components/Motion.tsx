@@ -23,10 +23,10 @@ export default function Motion() {
         // Hero sinks slowly as the page leaves it
         gsap.to(".hero-frame", { yPercent: 9, ease: "none", scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: true } });
 
-        // Photographs are uncovered like a cape being drawn off, once
+        // The craft photograph is uncovered like a cape being drawn off, once. The rest simply stand.
         all("[data-uncover]").forEach((el) => {
           if (el.getBoundingClientRect().top < innerHeight) return;
-          gsap.from(el, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 86%" } });
+          gsap.from(el, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 86%" } });
         });
 
         // The room opens from a framed picture to the full width of the screen
@@ -51,7 +51,7 @@ export default function Motion() {
           }),
         );
         steps.forEach((s) =>
-          gsap.fromTo(s, { opacity: 0.28 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: s, start: "top 62%", end: "top 32%", scrub: true } }),
+          gsap.fromTo(s, { opacity: 0.45 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: s, start: "top 62%", end: "top 32%", scrub: true } }),
         );
       });
       undo = () => mm.revert();

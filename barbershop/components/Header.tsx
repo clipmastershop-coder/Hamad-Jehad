@@ -42,7 +42,7 @@ export default function Header() {
   return (
     <>
       <a href="#main" className="btn btn-brass fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0">Skip to content</a>
-      <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${solid ? "bg-soot" : ""}`}>
+      <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${solid ? "bg-soot" : ""}`}>
         <div className="wrap flex h-[72px] items-center justify-between gap-6">
           <a href="#top" className="flex min-h-[44px] items-center" aria-label="Mässing, back to top">
             <Wordmark className="text-[1.7rem]" />
@@ -67,7 +67,7 @@ export default function Header() {
       <dialog
         ref={menu}
         aria-label="Menu"
-        className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-soot p-0 text-bone lg:hidden"
+        className="menu m-0 h-[100dvh] max-h-none w-screen max-w-none bg-soot p-0 text-bone lg:hidden"
       >
         <div className="wrap flex h-full flex-col pb-8">
           <div className="flex h-[72px] flex-none items-center justify-between">
@@ -85,7 +85,7 @@ export default function Header() {
 
       {/* Phones: booking stays one tap away between the hero and the booking section */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-soot via-soot/90 to-transparent px-4 pb-4 pt-8 transition-[transform,visibility] duration-300 ease-blade lg:hidden ${bar ? "" : "invisible translate-y-full"}`}
+        className={`fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-soot via-soot/90 to-transparent px-4 pb-4 pt-8 transition-[transform,visibility] ease-blade lg:hidden ${bar ? "duration-300" : "invisible translate-y-full duration-200"}`}
       >
         <a href="#book" className="btn btn-brass w-full">Book an appointment</a>
       </div>

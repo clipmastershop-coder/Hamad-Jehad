@@ -59,9 +59,9 @@ export default function Page() {
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-soot/90 to-transparent" />
           <div className="hero-words wrap relative pb-10 pt-28 lg:pb-16">
             <h1 className="hero-rise max-w-[9.5ch] text-poster">A haircut that grows out well</h1>
-            <div className="hero-rise mt-7 flex flex-col gap-7 lg:mt-10 lg:flex-row lg:items-end lg:justify-between" style={{ animationDelay: "120ms" }}>
-              <p className="max-w-[40ch] text-lead text-bone/90">Mässing is a men&rsquo;s barbershop for haircuts, beards and straight-razor shaves.</p>
-              <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-7 lg:mt-10 lg:flex-row lg:items-end lg:justify-between">
+              <p className="hero-rise max-w-[40ch] text-lead text-bone/90" style={{ animationDelay: "70ms" }}>Mässing is a men&rsquo;s barbershop for haircuts, beards and straight-razor shaves.</p>
+              <div className="hero-rise flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "120ms" }}>
                 <a href="#book" className="btn btn-brass">Book an appointment</a>
                 <a href="#services" className="btn btn-line bg-soot/50">Explore services</a>
               </div>
@@ -89,7 +89,7 @@ export default function Page() {
             <ol className="grid gap-14 lg:col-span-4 lg:col-start-9 lg:gap-0">
               {steps.map((s) => (
                 <li key={s.title} data-step className="lg:flex lg:min-h-[76vh] lg:flex-col lg:justify-center">
-                  <div data-uncover className="mb-6 aspect-[5/4] overflow-hidden rounded-[4px] lg:hidden">
+                  <div className="mb-6 aspect-[5/4] overflow-hidden rounded-[4px] lg:hidden">
                     <Photo name={s.photo} alt={s.alt} sizes="100vw" pos={s.pos} className="h-full w-full object-cover" />
                   </div>
                   <h3 className="text-head lg:text-[clamp(2rem,3.2vw,3.2rem)]">{s.title}</h3>
@@ -108,7 +108,7 @@ export default function Page() {
               <div>
                 <h3 className="mb-3 text-head text-brass-light">{cuts.name}</h3>
                 <ul className="divide-y divide-smoke">{cuts.services.map((s) => <Row key={s.id} s={s} />)}</ul>
-                <div data-uncover className="mt-6 hidden aspect-[16/10] overflow-hidden rounded-[4px] xl:block">
+                <div className="mt-6 hidden aspect-[16/10] overflow-hidden rounded-[4px] xl:block">
                   <Photo name="gallery-line" alt="Close view of a clean fade above the ear, running into a full beard" pos="50% 88%" sizes="44vw" className="h-full w-full object-cover" />
                 </div>
               </div>
@@ -134,7 +134,7 @@ export default function Page() {
                     <p className="mt-2 max-w-[44ch] text-lead font-medium">{s.note}.</p>
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                       <p className="font-medium">{s.minutes} min. {price(s.saves!)} less than booked apart.</p>
-                      <a href="#book" data-book={s.id} aria-label={`Book ${s.name}`} className="inline-flex min-h-[48px] items-center rounded-[3px] bg-soot px-6 font-semibold text-bone transition-transform active:scale-[0.98]">Book</a>
+                      <a href="#book" data-book={s.id} aria-label={`Book ${s.name}`} className="btn btn-dark">Book</a>
                     </div>
                   </li>
                 ))}
@@ -171,19 +171,19 @@ export default function Page() {
           </div>
           <div className="wrap grid gap-x-8 gap-y-14 pb-24 pt-10 sm:grid-cols-2 lg:grid-cols-12 lg:pb-40 lg:pt-20">
             <figure className="sm:col-span-2 lg:col-span-7">
-              <div className="aspect-[3/2] overflow-hidden rounded-[4px]" data-uncover>
+              <div className="aspect-[3/2] overflow-hidden rounded-[4px]">
                 <Photo name="room-chair" alt="A buttoned brown leather barber chair with polished metal arms, seen from the footrest" sizes="(min-width:1024px) 58vw, 100vw" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-4 max-w-[44ch] text-lead text-ash"><b className="font-semibold text-bone">The chair.</b> Leather, steel arms, and a headrest that takes the weight off your neck.</figcaption>
             </figure>
             <figure data-drift="36" className="lg:col-span-4 lg:col-start-9 lg:mt-40">
-              <div className="aspect-[4/5] overflow-hidden rounded-[4px]" data-uncover>
+              <div className="aspect-[4/5] overflow-hidden rounded-[4px]">
                 <Photo name="room-tools" alt="Hair clay, a wooden comb, scissors and a straight razor on a dark wooden table" sizes="(min-width:1024px) 32vw, (min-width:640px) 50vw, 100vw" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-4 max-w-[36ch] text-lead text-ash"><b className="font-semibold text-bone">The tools.</b> Clay, comb, shears, razor. Ask what goes in your hair and how much to use.</figcaption>
             </figure>
             <figure className="lg:col-span-4 lg:col-start-2 lg:-mt-32">
-              <div className="aspect-[4/5] overflow-hidden rounded-[4px]" data-uncover>
+              <div className="aspect-[4/5] overflow-hidden rounded-[4px]">
                 <Photo name="room-row" alt="A long room with a row of barber chairs along a mirrored counter, lit by hanging lamps" sizes="(min-width:1024px) 32vw, (min-width:640px) 50vw, 100vw" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-4 max-w-[36ch] text-lead text-ash"><b className="font-semibold text-bone">The light.</b> Warm where you wait, bright and even at the mirror, so the colour and the lines are true.</figcaption>

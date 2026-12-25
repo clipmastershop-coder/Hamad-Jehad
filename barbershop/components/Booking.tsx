@@ -60,6 +60,12 @@ export default function Booking() {
   const times = useMemo(() => days?.find((d) => d.date === date)?.times ?? [], [days, date]);
   useEffect(() => { if (time !== null && days && !times.includes(time)) setTime(null); }, [times, time, days]);
 
+  const slide = (dir: number) =>
+    strip.current?.scrollBy({
+      left: dir * strip.current.clientWidth * 0.8,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -102,7 +108,7 @@ export default function Booking() {
   if (done) {
     const s = findService(done.service)!;
     return (
-      <div className="brass-panel rounded-[4px] p-6 sm:p-12">
+      <div className="brass-panel confirmed rounded-[4px] p-6 sm:p-12">
         <h3 ref={doneHead} tabIndex={-1} className="text-title outline-none">
           {PREVIEW ? "This is how a booking looks" : `See you ${dayParts(done.date).weekday}, ${done.name.split(" ")[0]}`}
         </h3>
@@ -116,7 +122,7 @@ export default function Booking() {
             ? "Nothing was sent or saved: this is a preview of the site. On the live site the chair is now reserved."
             : "Your chair is reserved. We do not send a confirmation message, so keep the code or take a screenshot."}
         </p>
-        <button type="button" onClick={() => { setDone(null); refresh(service); }} className="mt-8 min-h-[52px] rounded-[3px] bg-soot px-6 font-semibold text-bone transition-transform active:scale-[0.98]">
+        <button type="button" onClick={() => { setDone(null); refresh(service); }} className="btn btn-dark mt-8">
           Book another visit
         </button>
       </div>
@@ -162,6 +168,11 @@ export default function Booking() {
       <div className="grid min-w-0 gap-3">
         <fieldset className="min-w-0 rounded-[4px] bg-char p-5 sm:p-8">
           <legend className="float-left mb-4 w-full font-display text-head">When?</legend>
+          {/* A mouse cannot swipe the day strip, so it gets buttons */}
+          <div className="float-right -mt-[3.9rem] hidden gap-2 [@media(pointer:fine)]:flex">
+            <button type="button" className="min-h-[44px] px-3 text-ash transition-colors hover:text-brass-light" onClick={() => slide(-1)}>Earlier</button>
+            <button type="button" className="min-h-[44px] px-3 text-ash transition-colors hover:text-brass-light" onClick={() => slide(1)}>Later</button>
+          </div>
           <div className="clear-both">
             {failed ? (
               <p>The free times did not load. <button type="button" className="link min-h-[44px]" onClick={() => refresh(service)}>Load times again</button></p>

@@ -37,17 +37,19 @@ export default function Razor() {
         if (!gone) setLive(false); // no WebGL
         return;
       }
-      let raf = 0, shown = -1;
+      let raf = 0, shown = -1, last = 0;
       const goal = () => {
         const r = el.getBoundingClientRect();
         return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
       };
-      const frame = () => {
+      const frame = (now: number) => {
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+        last = now;
         const g = goal();
-        shown = shown < 0 || Math.abs(g - shown) < 0.0004 ? g : shown + (g - shown) * 0.16;
+        shown = shown < 0 || Math.abs(g - shown) < 0.0004 ? g : shown + (g - shown) * (1 - Math.exp(-10.5 * dt)); // same feel at 60 and 120 Hz
         razor.draw(shown);
         setNote(g < 0.3 ? 0 : g < 0.66 ? 1 : 2);
-        raf = shown === g ? 0 : requestAnimationFrame(frame);
+        if (shown === g) { raf = 0; last = 0; } else raf = requestAnimationFrame(frame);
       };
       const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
       const onScroll = () => {
