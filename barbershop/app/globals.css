@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: #0e0c0a; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-soot font-sans text-bone antialiased; overflow-x: clip; font-size: 1.0625rem; line-height: 1.55; }
+  h1, h2, h3 { @apply font-display font-normal; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: #be9152; color: #0e0c0a; }
+  :focus-visible { outline: 2px solid #e3c48c; outline-offset: 4px; border-radius: 2px; }
+  button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-14; }
+
+  /* Buttons: a brass plate held by one pin. The grain is brushed metal; hovering tilts the light across it. */
+  .btn {
+    @apply relative inline-flex min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-[3px] px-6 text-[1.0625rem] font-semibold;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-position 500ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms, color 200ms;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .btn-brass {
+    color: #17110a;
+    background-image:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px),
+      linear-gradient(100deg, #b98b4c 0%, #c99e60 30%, #ecd2a0 48%, #c99e60 64%, #b4864a 100%);
+    background-size: auto, 260% 100%;
+    background-position: 0 0, 100% 0;
+    box-shadow: inset 0 1px 0 rgb(255 240 210 / 0.55), inset 0 -1px 0 rgb(60 38 10 / 0.5);
+  }
+  .btn-brass::before { background: #4a3314; box-shadow: inset 0 1px 1px #1d1306, 0 1px 0 rgb(255 240 210 / 0.6); }
+  .btn-line { border: 1px solid rgb(227 196 140 / 0.45); @apply text-bone; }
+  .btn-line::before { background: #be9152; }
+  .btn-small { min-height: 44px; padding-inline: 1rem; font-size: 1rem; gap: 0.6rem; }
+  .btn-small::before { width: 6px; height: 6px; }
+
+  .link { @apply underline decoration-brass decoration-1 underline-offset-[6px]; transition: text-decoration-color 200ms, color 200ms; }
+
+  .field {
+    @apply block min-h-[52px] w-full rounded-[3px] border border-smoke bg-soot px-4 py-3 text-[1.0625rem] text-bone;
+    transition: border-color 160ms;
+  }
+  .field:focus { @apply border-brass; outline: none; box-shadow: 0 0 0 1px #be9152; }
+  .field[aria-invalid="true"] { border-color: #e0876a; }
+
+  .brass-panel {
+    color: #17110a;
+    background:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
+      linear-gradient(112deg, #a97c41 0%, #c79a5b 34%, #dcbb82 52%, #c39657 72%, #a4773d 100%);
+  }
+}
+
+@media (hover: hover) {
+  .btn-brass:hover { background-position: 0 0, 0% 0; }
+  .btn-line:hover { border-color: #e3c48c; color: #e3c48c; }
+  .link:hover { color: #e3c48c; }
+}
+
+/* Hero */
+.hero-photo { object-position: 58% 40%; }
+@media (min-width: 1024px) {
+  .hero-frame { left: 24%; mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.55) 22%, #000 42%); }
+  .hero-photo { object-position: 50% 42%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo { animation: settle 1600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-rise { animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@keyframes settle { from { transform: scale(1.06); } }
+@keyframes rise { from { transform: translateY(26px); opacity: 0; } }
+
+/* Phones on their side */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-words { padding-top: 5rem; padding-bottom: 1.5rem; }
+  .hero-words h1 { font-size: 3.1rem; }
+  .hero-words h1 + div { margin-top: 1rem; gap: 1rem; }
+}
+
+/* Razor scene: three notes share one place while the razor turns */
+.razor-still { mask-image: radial-gradient(closest-side, #000 62%, transparent); }
+.razor-stage { background: radial-gradient(60% 55% at 58% 46%, #2c2216 0%, #17120d 48%, #0e0c0a 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .razor-track.is-live { height: 340vh; }
+  .razor-track.is-live .razor-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .razor-track.is-live .razor-notes { position: absolute; inset: auto 0 0 0; }
+  .razor-track.is-live .razor-note {
+    grid-area: 1 / 1; opacity: 0; transform: translateY(18px); pointer-events: none;
+    transition: opacity 260ms ease-out, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .razor-track.is-live .razor-note.is-on { opacity: 1; transform: none; transition-delay: 120ms; }
+}
+
+/* Gallery */
+.gallery-item img { transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 400ms; }
+.gallery-item .cap { transition: opacity 260ms, transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .gallery-item .cap { opacity: 0; transform: translateY(8px); }
+  .gallery-item:hover .cap, .gallery-item:focus-visible .cap { opacity: 1; transform: none; }
+  .gallery:hover .gallery-item:not(:hover) img { filter: brightness(0.5) saturate(0.7); }
+  .gallery-item:hover img { transform: scale(1.035); }
+}
+
+dialog.lightbox { max-width: none; max-height: none; width: 100vw; height: 100dvh; }
+dialog.lightbox::backdrop { background: #0e0c0a; }
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
+}
