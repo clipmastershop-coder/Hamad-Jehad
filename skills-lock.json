@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "motion-broll": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "ddb1adb127644a843943cd9e0af0f9bbe808653024d98a717a43103f74c28788",
+      "installMode": "copy",
+      "skillPath": "skills/motion-broll/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "object-separation": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "8e0ceb86b61c1d416d4ef2619dc6ef33de862bb641d2cd43d3d23b30fa56602f",
+      "installMode": "copy",
+      "skillPath": "skills/object-separation/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "sound-effects": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "4be0b3d6d09b0d1d60edc4110e9dd845db42f4bcf8b65b21028d0f5a087ba9c7",
+      "installMode": "copy",
+      "skillPath": "skills/sound-effects/SKILL.md",
+      "source": "Barty-Bart/motion-graphics",
+      "sourceType": "github"
+    },
+    "video-director": {
+      "commit": "6ba42845c9d355776fb10091e47ee32e035509fc",
+      "computedHash": "e99e6598cb086b4659ae86ac8389e0b9a9ff5f7d91d5b8c753cb978fac4531ee",
+      "installMode": "copy",
+      "skillPath": "skills/video-director/SKILL.md",
+      "source": "salomonMuriel/media-production-skills",
+      "sourceType": "github"
+    },
+    "video-shotcraft": {
+      "commit": "ab34074c46f78e9bce3ea8455203d5c684f136eb",
+      "computedHash": "160b13d6af33fc1dc6bb92bc3ce487e76cf646dcc5b8657a8e597673c5b1d005",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "Vincentwei1021/video-shotcraft",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
