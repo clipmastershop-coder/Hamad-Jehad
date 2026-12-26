@@ -1,0 +1,14 @@
+{
+  "name": "web-scraper-skills",
+  "version": "1.0.0",
+  "description": "Open-source registry of website-specific scraping skills for AI agents",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "generate-umbrella": "node tools/generate-umbrella.js",
+    "validate": "node tools/validate-skill.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

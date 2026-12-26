@@ -1,0 +1,96 @@
+{
+  "skills": {
+    "playwright-skill": {
+      "commit": "dd47a6a023e249eb1b36e9e943eab89d0900865d",
+      "computedHash": "11a5e9fbfdb24afdd7f7a682711f68a9caa6be91b70d8531e578fdce438e0fad",
+      "skillPath": "skills/playwright-skill/SKILL.md",
+      "source": "lackeyjb/playwright-skill",
+      "sourceType": "github"
+    },
+    "scrapfly-agent-rules": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "16f3c0c918a0d9192059dc4bc1aa3ef30c88f029463f6418c1bd5b3e735f04c5",
+      "skillPath": "plugin/skills/scrapfly-agent-rules/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-alerting": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "9dfefaa9bb2f904460d3b1212cf38c518e24b02e2153ec743acfff26d6224714",
+      "skillPath": "plugin/skills/scrapfly-alerting/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-browser": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "58f3121887952ef3a663c5b30f3488c611491f57bb5b16ec4764308a46a6e24e",
+      "skillPath": "plugin/skills/scrapfly-browser/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-cli": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "8e012283ae13d1bc3160f14082dd8ff84c3daf00778a6d2c10be35e8819300da",
+      "skillPath": "plugin/skills/scrapfly-cli/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-crawler": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "c82df7d945d7b243d61ee6d6dd95055c170e5fd9f52d4e2b08f74aca2672cdf9",
+      "skillPath": "plugin/skills/scrapfly-crawler/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-extraction": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "3ad4d37212a1bc308414e78f9e7fb6c6088d16a3ef58df7fb95c46459224d7f3",
+      "skillPath": "plugin/skills/scrapfly-extraction/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-scraper": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "4aabdb9e5c5fd019e45e1bd346a0ee83101999a6e236a4710feaf89c074069b2",
+      "skillPath": "plugin/skills/scrapfly-scraper/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-screenshot": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "8a903f46a68d3c016c81faf85907f66719b035fc67851a8787bf183aa72a3c3c",
+      "skillPath": "plugin/skills/scrapfly-screenshot/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-sdk-go": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "182d9c55372e3d23e4d3637eb42aca2d52cf6d49217ef3441e6a8e426bf4b4ba",
+      "skillPath": "plugin/skills/scrapfly-sdk-go/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-sdk-rust": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "cd68f9927233fd06595d56f7eaf0d79a743fb34d8de60828f8e072616f409b0a",
+      "skillPath": "plugin/skills/scrapfly-sdk-rust/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "scrapfly-sdk-typescript": {
+      "commit": "413a686f51f1ef0bbd016b915a63c819b06b933b",
+      "computedHash": "c6c03a4a06d2eeb9c8a9bc023c1d4219ebe2803b943d9b147663321a0c69c76f",
+      "skillPath": "plugin/skills/scrapfly-sdk-typescript/SKILL.md",
+      "source": "scrapfly/skills",
+      "sourceType": "github"
+    },
+    "web-scraper-skills": {
+      "commit": "28aa274da7e9e6da8061b7d7bab58a08be2e78a8",
+      "computedHash": "d67dbc5766209bb8cec66662f9e5a484acfeb3c6e026dc8ca4632f4ddf8e522b",
+      "skillPath": "SKILL.md",
+      "source": "OMIXEC/web-scraper-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,27 @@
+{
+  "name": "web-scraper-skills",
+  "owner": {
+    "name": "OMIXEC"
+  },
+  "plugins": [
+    {
+      "name": "web-scraper-skills",
+      "source": ".",
+      "description": "Website-specific browser scraping skills for AI agents plus generic fallback scraper. No external APIs, no Firecrawl, no dependencies.",
+      "skills": [
+        "./skills/generic-scraper",
+        "./skills/reddit.com",
+        "./skills/x.com",
+        "./skills/linkedin.com",
+        "./skills/tiktok.com",
+        "./skills/facebook.com",
+        "./skills/amazon.com",
+        "./skills/walmart.com",
+        "./skills/target.com",
+        "./skills/aliexpress.com",
+        "./skills/booking.com",
+        "./skills/airbnb.com"
+      ]
+    }
+  ]
+}
