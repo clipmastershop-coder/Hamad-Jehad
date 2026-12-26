@@ -20,3 +20,4 @@ private/digital-products/*
 .website-previews/
 
 *.tsbuildinfo
+__pycache__/
