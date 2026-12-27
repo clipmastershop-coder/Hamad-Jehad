@@ -1,0 +1,7 @@
+numpy
+opencv-python-headless
+scenedetect
+librosa
+scipy
+Pillow
+yt-dlp
