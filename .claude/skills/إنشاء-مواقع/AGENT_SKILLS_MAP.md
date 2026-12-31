@@ -9,6 +9,7 @@ Pick the direction here before any code. `design-taste-frontend` leads; `fronten
 | Skill | Repository | What for and when |
 |---|---|---|
 | `frontend-design` | anthropics/skills | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults. |
+| `mimic` | sumanrox/mimic | Reverse-engineer a reference site: capture every public page, extract its design system and motion, rebuild it for the owner's brand, and compare screenshots with an automatic check. |
 | `cinematic-scroll-websites` | Motionsites-AI/claude-skill | Build a cinematic scroll website (a "scroll story"), where scrolling plays a film or an animation that tells the story of a product, place or business. |
 | `walk-in` | Motionsites-AI/claude-skill | Build a "walk-in website": a site whose first screen walks the visitor into a real place (a shop, cafe, gym, salon, hotel, showroom, gallery, building) by scrolling or dragging, instead of showing them a… |
 

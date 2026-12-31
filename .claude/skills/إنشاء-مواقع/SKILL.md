@@ -1,6 +1,6 @@
 ---
 name: إنشاء-مواقع
-description: The owner's website profile - one phrase loads every website skill and runs the full award-level process, from idea to tested site. Use whenever they write "إنشاء مواقع", "انشاء مواقع", "إنشاء موقع", "تصميم مواقع", "اعملي موقع", "بدي موقع" or "صمم موقع", in any wording, with or without details, or ask to redesign a site or landing page. Not for this repository's own store unless they name it.
+description: The owner's website profile - one phrase loads every website skill and runs the full award-level process, from idea to tested site. Use whenever they write "إنشاء مواقع", "انشاء مواقع", "إنشاء موقع", "تصميم مواقع", "اعملي موقع", "بدي موقع" or "صمم موقع", in any wording, with or without details, ask to redesign a site or landing page, or write "mimic", "قلّد" or "حلل تصميم" with a site link to rebuild its design for their own brand. Not for this repository's own store unless they name it.
 ---
 
 # إنشاء مواقع
@@ -25,6 +25,7 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 
 | When it fits | Where | For |
 |---|---|---|
+| `mimic` | here | The owner gives a link to a site they like: study it, extract its design system, rebuild the ideas for their brand. Read its `references/05-owner-workflow.md` first |
 | `walk-in` | here | A physical place: shop, salon, clinic, cafe |
 | `cinematic-scroll-websites` | here | Scrolling that plays a film |
 | `3d-website-builder`, then `threejs-web` | here | A live 3D object that explains the product |
