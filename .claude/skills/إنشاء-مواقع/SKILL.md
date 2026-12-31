@@ -11,28 +11,29 @@ If the business is not named, ask one short question: which business, and its li
 
 ## 1. Load the skills first
 
-Read `references/brief.md` (the owner's own brief) and then load these with the Skill tool, before writing any page code:
+Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (every skill by specialty, with overlaps). Skills marked **here** are in `skills/<name>/SKILL.md` in this folder: open them with Read. The others load with the Skill tool. Do this before writing page code.
 
-| Always | For |
-|---|---|
-| `ui-ux-pro-max` | Structure, style and accessibility checks. Real brand colours win over its palettes |
-| `design-taste-frontend`, `impeccable` | Art direction, layout, final polish |
-| `emil-design-eng`, `choreograph` | Whether something moves, how, and in what order |
-| `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance` | Scroll scenes, split text, cleanup |
+| Always | Where | For |
+|---|---|---|
+| `design-taste-frontend` | Skill tool | Art direction and layout |
+| `frontend-design` | here | Second opinion against generic design |
+| `ui-ux-pro-max` | Skill tool | Structure and accessibility rules. Real brand colours win over its palettes |
+| `emil-design-eng`, `choreograph` | here | Whether something moves, how, and in what order |
+| `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance` | here | Scroll scenes, split text, cleanup |
+| `web-design-guidelines`, `mobile-native`, `improve-animations`, `break-ui` | here | Checks before handover |
+| `impeccable`, `playwright-cli` | Skill tool | Final polish, browser testing |
 
-| When it fits | For |
-|---|---|
-| `walk-in` | A physical place: shop, salon, clinic, cafe |
-| `cinematic-scroll-websites` | Scrolling that plays a film |
-| `3d-website-builder` | A live 3D object that explains the product |
-| `motion-sites` | Free designs and components, with their licences (VividSites, FreeUI, React Bits) |
-| `magic-ui` | React projects only |
-| `website-preview` | A business the owner wants to win: its fact, notice and publishing rules always apply |
-| `animation-vocabulary` | Turning a vague motion request into a precise one |
+| When it fits | Where | For |
+|---|---|---|
+| `walk-in` | here | A physical place: shop, salon, clinic, cafe |
+| `cinematic-scroll-websites` | here | Scrolling that plays a film |
+| `3d-website-builder`, then `threejs-web` | here | A live 3D object that explains the product |
+| `threejs-choose-skills` | here | WebGPU effects, only when WebGL cannot do it |
+| `vercel-react-best-practices`, `gsap-react`, `magic-ui` | here | React projects only |
+| `motion-sites` | Skill tool | Free designs and components, with their licences |
+| `website-preview` | Skill tool | A business the owner wants to win: its fact, notice and publishing rules always apply |
 
-`design-taste-frontend` and `impeccable` come from the cloud environment's setup script. If one is missing, say so in one line and continue.
-
-Names in the brief that no longer exist: `review-animations`, `find-animation-opportunities` and `animation-performance` are now the `review`, `find` and `performance` parts of `improve-animations`; `animate` is now part of `emil-design-eng`.
+`design-taste-frontend`, `impeccable` and `playwright-cli` come from the cloud environment's setup script. If one is missing, say so in one line and continue.
 
 ## 2. What this owner wants
 
