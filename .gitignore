@@ -23,3 +23,9 @@ private/digital-products/*
 
 # تقارير تحليل المنافسين (مهارة reverse-engineer-marketing)
 rem-reports/
+
+# مستودعات مرجعية كبيرة لمهارة إنشاء-مواقع — تنزل بأمر scripts/setup-toolkit.sh، لا تُرفع
+.claude/skills/*/frontend-frameworks/
+.claude/skills/*/ui-component-libraries/
+.claude/skills/*/styling-systems/
+.claude/skills/*/3d-and-visual-experiences/

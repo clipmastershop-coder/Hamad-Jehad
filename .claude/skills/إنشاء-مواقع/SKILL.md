@@ -30,6 +30,9 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 | `3d-website-builder`, then `threejs-web` | here | A live 3D object that explains the product |
 | `threejs-choose-skills` | here | WebGPU effects, only when WebGL cannot do it |
 | `vercel-react-best-practices`, `gsap-react`, `magic-ui` | here | React projects only |
+| `website-development-foundation` | Skill tool | React, Next.js, dashboard or SaaS: which stack, which versions, local docs |
+| `shadcn`, `antd-component-lookup`, `next-performance` | here | Projects that use those libraries |
+| `a11y-debugging`, `debug-optimize-lcp` | here | Accessibility and loading speed, with the `chrome-devtools` MCP server |
 | `motion-sites` | Skill tool | Free designs and components, with their licences |
 | `website-preview` | Skill tool | A business the owner wants to win: its fact, notice and publishing rules always apply |
 

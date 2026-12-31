@@ -29,6 +29,8 @@ Outside this folder: `design-taste-frontend` (Leonxlnx/taste-skill, installed in
 | `ask-sonner` | emilkowalski/skills | Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts, styling, theming and icons,… |
 | `product-from-scratch` | linegel/threejs-complete-set-of-skill | Design a product change before building it. Decides which of BRD, PRD, XDS, and SDD the change needs, and supplies the story, scenario, and state grammars for writing them, a vocabulary for naming controls… |
 | `magic-ui` | magicuidesign/magicui | Use this skill when users want to add, customize, or troubleshoot Magic UI components in React/Next.js projects. |
+| `shadcn` | shadcn-ui/ui | Add, style and compose shadcn/ui components. Projects with `components.json`. |
+| `antd-component-lookup`, `antd-theme-customization` | ant-design/ant-design | Props and theming of Ant Design. Written for v5; check against v6. |
 | `write-swift` | emilkowalski/skills | How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs… |
 
 Outside this folder: `ui-ux-pro-max` (nextlevelbuilder/ui-ux-pro-max-skill) and `impeccable` (user level): search tool for rules, final polish.
@@ -135,6 +137,9 @@ Only for React projects, this repository's store included. With GSAP use `gsap-r
 | Skill | Repository | What for and when |
 |---|---|---|
 | `vercel-react-best-practices` | vercel-labs/agent-skills | React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. |
+| `next-performance`, `next-bundle-optimizer` | vercel/next.js | Find why a Next.js app is slow; shrink its JavaScript. Need Next.js 16. |
+
+Outside this folder: `website-development-foundation` picks between React, Next.js, shadcn/ui, Tailwind, Ant Design and Three.js. Sources are in `TOOLKIT-REGISTRY.md`.
 
 ## 8. Performance
 
@@ -143,6 +148,7 @@ Measure first. Fewer kilobytes in the first screen beats clever code.
 | Skill | Repository | What for and when |
 |---|---|---|
 | `threejs-performance` | cesartevisual/threejs-skills | Profile and optimize Three.js frame time, shader compile stalls, draw calls, GPU workload, asset memory, and resource leaks. |
+| `debug-optimize-lcp` | ChromeDevTools/chrome-devtools-mcp | Why the main content appears late. Needs the `chrome-devtools` MCP server. |
 | `fix-layout-shift` | emilkowalski/skills | Fix interfaces that move when they shouldn't, in one component or across a whole app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that jitters… |
 
 Outside this folder: See also `gsap-performance` and the performance part of `improve-animations`.
@@ -154,17 +160,19 @@ Run before every handover.
 | Skill | Repository | What for and when |
 |---|---|---|
 | `web-design-guidelines` | vercel-labs/agent-skills | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices". |
+| `a11y-debugging` | ChromeDevTools/chrome-devtools-mcp | Accessibility audit in a live browser. Needs the `chrome-devtools` MCP server. |
 | `mobile-native` | emilkowalski/skills | Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed. |
 | `threejs-accessibility` | cesartevisual/threejs-skills | Make Three.js interactions usable with keyboards, assistive technology, reduced motion, and non-3D fallbacks. |
 | `break-ui` | emilkowalski/skills | Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then… |
 
 ## 10. Browser and visual testing
 
-One browser tool per job: Playwright. It is already installed; never add another copy.
+Playwright for clicking and screenshots, Chrome DevTools for speed and audits. Both are installed; never add another copy.
 
 | Skill | Repository | What for and when |
 |---|---|---|
 | `threejs-testing` | cesartevisual/threejs-skills | Test Three.js features with browser checks, deterministic visual fixtures, lifecycle tests, and device-specific evidence. |
+| `chrome-devtools` | ChromeDevTools/chrome-devtools-mcp | Speed traces and Lighthouse through the MCP server. |
 
 Outside this folder: `playwright-cli` (Microsoft, user level): clicking through, screenshots, sizes.
 

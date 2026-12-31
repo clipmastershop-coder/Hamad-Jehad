@@ -1,5 +1,8 @@
 {
   "env": {
     "HYPERFRAMES_NO_TELEMETRY": "1"
-  }
+  },
+  "enabledMcpjsonServers": [
+    "chrome-devtools"
+  ]
 }

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "node",
+      "args": [".claude/skills/إنشاء-مواقع/scripts/chrome-devtools-mcp.mjs"]
+    }
+  }
+}
