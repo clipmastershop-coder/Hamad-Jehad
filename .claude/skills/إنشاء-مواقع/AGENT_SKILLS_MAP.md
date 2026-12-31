@@ -206,9 +206,18 @@ Linked the same way: `ui-ux-pro-max`, `motion-sites`, `website-preview`, `websit
 | `deploy-to-vercel`, `vercel-cli-with-tokens`, `vercel-optimize` | vercel-labs/agent-skills | Publishing on Vercel, only when the owner asks to publish |
 | `react-native-skills` | vercel-labs/agent-skills | Native phone apps |
 
-## Also in the main skills folder
+## Also added 2026-12-31
 
-From coreyhaines31/marketingskills: `site-architecture` (which pages and menus), `schema` (structured data), `copy-editing` (second pass on the text), `pricing`, `referrals`, `popups`, `signup`, `ai-seo`. From anthropics/skills: `canvas-design` and `theme-factory` (posters, themes), `webapp-testing` (Playwright checks). Those that say `disable-model-invocation: true` are opened with Read or called by name.
+All of these are here, in `skills/<name>/SKILL.md`: open with Read.
+
+| Skills | Repository | What for |
+|---|---|---|
+| `humanizer` | blader/humanizer | Every text on the page: takes out AI-sounding writing |
+| `site-architecture`, `schema`, `copy-editing`, `ai-seo`, `programmatic-seo`, `link-building`, `analytics`, `ab-testing`, `conversion-tracking` | coreyhaines31/marketingskills | Pages and menus, structured data, text pass, being found, measuring |
+| `pricing`, `popups`, `signup`, `onboarding`, `paywalls`, `lead-magnets`, `free-tools`, `referrals`, `marketing-psychology`, `product-marketing`, `competitors` | same | What the page offers and why people act |
+| `aso`, `attribution`, `churn-prevention`, `co-marketing`, `cold-email`, `community-marketing`, `competitor-profiling`, `content-strategy`, `directory-submissions`, `emails`, `events`, `image`, `influencer-marketing`, `launch`, `marketing-council`, `marketing-ideas`, `marketing-loops`, `marketing-plan`, `prospecting`, `public-relations`, `revops`, `sales-enablement`, `sms`, `social`, `video` | same | Marketing around the site, only when asked |
+| `canvas-design`, `theme-factory`, `algorithmic-art`, `webapp-testing`, `web-artifacts-builder` | anthropics/skills | Posters, themes, generated art, browser tests |
+| `academy-guide`, `brand-guidelines`, `discernment-nudge`, `internal-comms`, `mcp-builder`, `slack-gif-creator` | anthropics/skills | Not for websites; kept because the owner asked for the whole set. `brand-guidelines` is Anthropic's own brand: never use it for a client |
 
 ## Names that changed upstream
 

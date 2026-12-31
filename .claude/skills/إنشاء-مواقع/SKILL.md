@@ -18,6 +18,7 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 | `design-taste-frontend` | Skill tool | Art direction and layout |
 | `frontend-design` | here | Second opinion against generic design |
 | `hallmark` | here | The floor against machine-made looks, and `scripts/sloplint.mjs` to check for them |
+| `humanizer`, `copy-editing` | here | All page text, so it does not read as machine-written |
 | `ui-ux-pro-max` | Skill tool | Structure and accessibility rules. Real brand colours win over its palettes |
 | `emil-design-eng`, `choreograph` | here | Whether something moves, how, and in what order |
 | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance` | here | Scroll scenes, split text, cleanup |
@@ -36,6 +37,7 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 | `a11y-debugging`, `debug-optimize-lcp` | here | Accessibility and loading speed, with the `chrome-devtools` MCP server |
 | `copywriting`, `cro`, `ads-landing` | Skill tool | The page has to sell or collect leads |
 | `seo-audit`, `local-seo`, `keyword-research` | Skill tool | The site should be found in search or on Maps |
+| `site-architecture`, `schema` | here | Pages, menus and structured data |
 | `motion-sites` | Skill tool | Free designs and components, with their licences |
 | `website-preview` | Skill tool | A business the owner wants to win: its fact, notice and publishing rules always apply |
 
