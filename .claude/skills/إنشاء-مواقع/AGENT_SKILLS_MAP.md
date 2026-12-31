@@ -196,6 +196,10 @@ Linked the same way: `ui-ux-pro-max`, `motion-sites`, `website-preview`, `websit
 - `emil-design-eng` decides, GSAP carries it out.
 - Where a skill and the owner's taste in `SKILL.md` disagree, the owner wins.
 
+## Also in the main skills folder
+
+From coreyhaines31/marketingskills: `site-architecture` (which pages and menus), `schema` (structured data), `copy-editing` (second pass on the text), `pricing`, `referrals`, `popups`, `signup`, `ai-seo`. From anthropics/skills: `canvas-design` and `theme-factory` (posters, themes), `webapp-testing` (Playwright checks). Those that say `disable-model-invocation: true` are opened with Read or called by name.
+
 ## Names that changed upstream
 
 `review-animations`, `find-animation-opportunities`, `animation-performance` → `improve-animations`. `animate` → `emil-design-eng`. `react-best-practices` → `vercel-react-best-practices`.
