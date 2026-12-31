@@ -176,6 +176,18 @@ Playwright for clicking and screenshots, Chrome DevTools for speed and audits. B
 
 Outside this folder: `playwright-cli` (Microsoft, user level): clicking through, screenshots, sizes.
 
+## 11. Selling and search
+
+These are links in `skills/` to the same skills one level up: edit them there, there is only one copy.
+
+| Skill | What for and when |
+|---|---|
+| `copywriting`, `cro`, `ads-landing` | Text that sells, why visitors leave, pages behind ads |
+| `seo-project-setup`, `keyword-research`, `keyword-clustering`, `seo-audit`, `seo-report`, `seo-coach` | Search: set up, find words, map them to pages, audit, report |
+| `local-seo`, `ai-visibility-audit` | Google Maps, and answers of AI assistants |
+
+Linked the same way: `ui-ux-pro-max`, `motion-sites`, `website-preview`, `website-development-foundation`. Copied here from the user level: `awesome-design`, `impeccable`, `playwright-cli`. Fetched by `scripts/setup-toolkit.sh` into `ai-design-skills/`: `taste-skill` (`design-taste-frontend`) and `img2threejs`.
+
 ## Overlaps
 
 - `threejs-*` from cesartevisual (WebGL first) and linegel (WebGPU only) cover similar ground: choose one pack per project.

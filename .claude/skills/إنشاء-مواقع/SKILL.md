@@ -33,10 +33,12 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 | `website-development-foundation` | Skill tool | React, Next.js, dashboard or SaaS: which stack, which versions, local docs |
 | `shadcn`, `antd-component-lookup`, `next-performance` | here | Projects that use those libraries |
 | `a11y-debugging`, `debug-optimize-lcp` | here | Accessibility and loading speed, with the `chrome-devtools` MCP server |
+| `copywriting`, `cro`, `ads-landing` | Skill tool | The page has to sell or collect leads |
+| `seo-audit`, `local-seo`, `keyword-research` | Skill tool | The site should be found in search or on Maps |
 | `motion-sites` | Skill tool | Free designs and components, with their licences |
 | `website-preview` | Skill tool | A business the owner wants to win: its fact, notice and publishing rules always apply |
 
-`design-taste-frontend`, `impeccable` and `playwright-cli` come from the cloud environment's setup script. If one is missing, say so in one line and continue.
+Every website skill is also in this folder, so nothing is missing in another environment. If the Skill tool does not list one, open `skills/<name>/SKILL.md`. `design-taste-frontend` and `img2threejs` are too large for git: run `scripts/setup-toolkit.sh taste-skill img2threejs`, then open `ai-design-skills/taste-skill/skills/taste-skill/SKILL.md` or `ai-design-skills/img2threejs/SKILL.md`.
 
 ## 2. What this owner wants
 

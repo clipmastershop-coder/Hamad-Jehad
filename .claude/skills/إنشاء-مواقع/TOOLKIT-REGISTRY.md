@@ -34,7 +34,7 @@ Left out: skills for contributors of those projects, migration skills, and `next
 
 ## Installed at user level
 
-By the cloud environment's setup script, so not copied here. Update by changing the commit in that script.
+By the cloud environment's setup script. `awesome-design`, `impeccable` and `playwright-cli` are also copied into `skills/`; `design-taste-frontend` and `img2threejs` (Apache-2.0) are fetched by `scripts/setup-toolkit.sh` because of their size. Update both places together.
 
 | Skill | Repository | Stars | Licence |
 |---|---|---|---|

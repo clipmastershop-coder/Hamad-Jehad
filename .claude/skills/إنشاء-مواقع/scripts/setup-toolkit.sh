@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads the six reference repositories into this folder (shallow, not committed: they are large).
+# Downloads the six reference repositories and two large design skills into this folder (shallow, not committed: they are large).
 #   setup-toolkit.sh            all missing ones, at the versions pinned below
 #   setup-toolkit.sh react      only the named ones
 #   setup-toolkit.sh --latest [names]   move to the newest commit and print it, to update the pins
@@ -14,6 +14,8 @@ shadcn-ui   ui-component-libraries/shadcn-ui        https://github.com/shadcn-ui
 ant-design  ui-component-libraries/ant-design       https://github.com/ant-design/ant-design      7a7cd3d5515449c83f2716e4386d6fa99ec08701
 tailwindcss styling-systems/tailwindcss             https://github.com/tailwindlabs/tailwindcss   4a74dde2ee972de7f58548ac6f8b626ffc19f002
 three.js    3d-and-visual-experiences/three.js      https://github.com/mrdoob/three.js            a4b7d83da139eb98d1db64a93deef319751abfc4
+taste-skill ai-design-skills/taste-skill            https://github.com/Leonxlnx/taste-skill          033b4aa63209158a6a8dd90c8a20bc2e782efbca
+img2threejs ai-design-skills/img2threejs            https://github.com/img2threejs/img2threejs        d4a67955a83f4b8c9a2a4da02fe9443f13c560e4
 "
 MODE=install
 case "${1:-}" in --latest) MODE=latest; shift;; --check) MODE=check; shift;; esac
