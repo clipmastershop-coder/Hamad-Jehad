@@ -1,8 +1,29 @@
 ---
 name: ads
-disable-model-invocation: true
-description: "Source-grounded paid advertising across Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, Amazon, Reddit, Pinterest, Snapchat, and X: audits, strategy, budget, math, attribution, tracking, creative, landing pages, experiments, reporting, monitoring, and approved changes."
+description: "Runs all the owner's ad and marketing skills together, from one list. Use when their message is just the word ads (or ادز, آدز) or starts with it, or when they type /ads. Not for other messages that only mention ads; those go to the single matching skill."
 ---
+
+# ads: run the owner's skills together
+
+When the first word after `ads` is a subcommand from the Command routing table
+below (`/ads math`, `/ads teardown <url>`), skip this section and follow the table.
+Otherwise:
+
+1. Read `my-skills.md` in this folder and `docs/BRAND.md`.
+2. The words after `ads` are the task (a product, link, competitor or question).
+   With no words, do a full review of the main product in `docs/BRAND.md`.
+3. Go through every skill on the list, in order. Open each with the Read tool at
+   `.claude/skills/<name>/SKILL.md` when you reach it, because some are hidden from
+   the Skill tool, and pass its result to the next step. Skip one only when
+   its input is missing or it has nothing to do with the task.
+4. Read and propose only, even if a listed skill can do more: never change ads,
+   forms, targeting or budget. Ask before spending credits, publishing or sending.
+5. Reply with one joined result in the owner's language, short enough for a phone:
+   verdict, the most important steps, ready ad texts. Then one line naming the
+   skills used, and each skipped one with its reason. Long detail goes in a file
+   outside this public repository.
+
+The rest of this file is for subcommands.
 
 # Paid Ads (Claude Ads)
 
