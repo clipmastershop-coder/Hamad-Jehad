@@ -17,6 +17,7 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 |---|---|---|
 | `design-taste-frontend` | Skill tool | Art direction and layout |
 | `frontend-design` | here | Second opinion against generic design |
+| `hallmark` | here | The floor against machine-made looks, and `scripts/sloplint.mjs` to check for them |
 | `ui-ux-pro-max` | Skill tool | Structure and accessibility rules. Real brand colours win over its palettes |
 | `emil-design-eng`, `choreograph` | here | Whether something moves, how, and in what order |
 | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance` | here | Scroll scenes, split text, cleanup |

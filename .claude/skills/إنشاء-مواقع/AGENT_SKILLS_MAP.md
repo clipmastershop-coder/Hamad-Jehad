@@ -196,6 +196,16 @@ Linked the same way: `ui-ux-pro-max`, `motion-sites`, `website-preview`, `websit
 - `emil-design-eng` decides, GSAP carries it out.
 - Where a skill and the owner's taste in `SKILL.md` disagree, the owner wins.
 
+## Added 2026-12-31
+
+| Skill | Repository | What for and when |
+|---|---|---|
+| `hallmark` | Nutlope/hallmark | Rules and a checker that keep a new page from looking generated. New builds only |
+| `writing-guidelines` | vercel-labs/agent-skills | Review of interface text |
+| `react-view-transitions`, `composition-patterns` | vercel-labs/agent-skills | React projects only |
+| `deploy-to-vercel`, `vercel-cli-with-tokens`, `vercel-optimize` | vercel-labs/agent-skills | Publishing on Vercel, only when the owner asks to publish |
+| `react-native-skills` | vercel-labs/agent-skills | Native phone apps |
+
 ## Also in the main skills folder
 
 From coreyhaines31/marketingskills: `site-architecture` (which pages and menus), `schema` (structured data), `copy-editing` (second pass on the text), `pricing`, `referrals`, `popups`, `signup`, `ai-seo`. From anthropics/skills: `canvas-design` and `theme-factory` (posters, themes), `webapp-testing` (Playwright checks). Those that say `disable-model-invocation: true` are opened with Read or called by name.
