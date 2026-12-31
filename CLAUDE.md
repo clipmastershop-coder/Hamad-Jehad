@@ -13,6 +13,9 @@ Next.js 14 digital store for ClipMaster (Arabic and English, SQLite, Stripe), pl
 - Finish every video or caption with the `verify-reel` skill.
 - Send the caption to publish on its own, separate from cover text, pinned comment and advice.
 
+## Websites
+- When the owner writes "إنشاء مواقع" (or asks for any website), load the `إنشاء-مواقع` skill first. It names every other skill to load.
+
 ## Skills and git
 - New sessions start from the default branch, so a new skill is only reusable once merged there. When you add one, offer the merge.
 - This repository is public. Never commit client data, leads, CVs, phone numbers, private emails or keys.
