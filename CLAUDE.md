@@ -17,6 +17,7 @@ Next.js 14 digital store for ClipMaster (Arabic and English, SQLite, Stripe), pl
 - When the owner writes "إنشاء مواقع" (or asks for any website), load the `إنشاء-مواقع` skill first. It names every other skill to load.
 
 ## Skills and git
+- Writing `ads` runs every skill listed in `.claude/skills/ads/my-skills.md`. When the owner asks to install a skill in ads, install it and add its line there.
 - New sessions start from the default branch, so a new skill is only reusable once merged there. When you add one, offer the merge.
 - This repository is public. Never commit client data, leads, CVs, phone numbers, private emails or keys.
 
