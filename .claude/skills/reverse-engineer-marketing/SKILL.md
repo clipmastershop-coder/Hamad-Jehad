@@ -7,6 +7,8 @@ description: Full teardown of how one competitor gets customers, from a website,
 
 Runs the open-source REM tool (MIT, by DansUGC, https://github.com/dansugc/reverse-engineer-marketing), pinned to version 0.2.0. Its code was read before it was added; read the changes before moving to a newer version.
 
+Also reached as `/ads teardown <url>` from the `ads` skill.
+
 ## Run
 
 Needs Node 22+. Write output to the scratchpad, never into this public repository.

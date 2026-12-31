@@ -83,6 +83,7 @@ each request one owner.
 | `/ads budget` | `ads-budget` | Budget allocation, bidding, and pacing |
 | `/ads math` | `ads-math` | CPA, ROAS, MER, LTV:CAC, break-even, and budget forecast math |
 | `/ads competitor` | `ads-competitor` | Competitor ad intelligence from transparent sources |
+| `/ads teardown <url>` | `reverse-engineer-marketing` | One competitor's whole marketing from a link: pixels, SEO, offer, apps, positioning history, plus ads and social when a key is set |
 | `/ads create` | `ads-create` | Campaign concepts, messaging, copy, and creative briefs (concepts and copy only) |
 | `/ads generate` | `ads-generate` | Image assets from a validated brief through a configured provider |
 | `/ads photoshoot` | `ads-photoshoot` | Product-photo variants from an authorized source image |
