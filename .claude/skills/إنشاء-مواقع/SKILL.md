@@ -1,6 +1,6 @@
 ---
 name: إنشاء-مواقع
-description: The owner's website profile - one phrase loads every website skill and runs the full award-level process, from idea to tested site. Use whenever they write "إنشاء مواقع", "انشاء مواقع", "إنشاء موقع", "تصميم مواقع", "اعملي موقع", "بدي موقع" or "صمم موقع", in any wording, with or without details, or ask to redesign a site or landing page. Not for this repository's own store unless they name it.
+description: The owner's website profile - one phrase loads every website skill and runs the full award-level process, from idea to tested site. Use whenever they write "إنشاء مواقع", "انشاء مواقع", "إنشاء موقع", "تصميم مواقع", "اعملي موقع", "بدي موقع", "صمم موقع", "استنسخ موقع" or "موقع زي هاد", in any wording, with or without details, or ask to redesign a site or landing page. Not for this repository's own store unless they name it.
 ---
 
 # إنشاء مواقع
@@ -33,6 +33,7 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 | `website-development-foundation` | Skill tool | React, Next.js, dashboard or SaaS: which stack, which versions, local docs |
 | `shadcn`, `antd-component-lookup`, `next-performance` | here | Projects that use those libraries |
 | `a11y-debugging`, `debug-optimize-lcp` | here | Accessibility and loading speed, with the `chrome-devtools` MCP server |
+| `clone-website`, `web-clone` | here | A site like an existing one, for another brand: follow `references/clone-rebrand.md` |
 | `copywriting`, `cro`, `ads-landing` | Skill tool | The page has to sell or collect leads |
 | `seo-audit`, `local-seo`, `keyword-research` | Skill tool | The site should be found in search or on Maps |
 | `motion-sites` | Skill tool | Free designs and components, with their licences |

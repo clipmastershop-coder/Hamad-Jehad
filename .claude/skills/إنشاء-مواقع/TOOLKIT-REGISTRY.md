@@ -19,7 +19,7 @@ Usage: the `website-development-foundation` skill.
 Install or repair: `scripts/setup-toolkit.sh [name]`. Verify: `scripts/setup-toolkit.sh --check`.
 Update: `scripts/setup-toolkit.sh --latest [name]`, then put the printed commit in the script and here.
 
-## Skills copied from official repositories
+## Skills copied from their repositories
 
 In `skills/`, unchanged, each with its licence and `SOURCE.md`. To update, copy the folder again from the repository.
 
@@ -29,6 +29,10 @@ In `skills/`, unchanged, each with its licence and `SOURCE.md`. To update, copy 
 | `antd-component-lookup`, `antd-theme-customization` | ant-design/ant-design |
 | `next-performance`, `next-bundle-optimizer` | vercel/next.js |
 | `a11y-debugging`, `debug-optimize-lcp`, `chrome-devtools` | ChromeDevTools/chrome-devtools-mcp |
+| `clone-website` | JCodesMore/ai-website-cloner-template, 41,716 stars, MIT |
+| `web-clone` | Jane-xiaoer/claude-skill-web-clone, 1,170 stars, MIT |
+
+Run through `npx`, not installed: `dembrandt` 0.50.0 (dembrandt/dembrandt, 4,397 stars, MIT). Update the version in `references/clone-rebrand.md`.
 
 Left out: skills for contributors of those projects, migration skills, and `next-dev-loop` (needs Next.js 16.3+ and a second browser tool).
 

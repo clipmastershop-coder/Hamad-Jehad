@@ -188,6 +188,17 @@ These are links in `skills/` to the same skills one level up: edit them there, t
 
 Linked the same way: `ui-ux-pro-max`, `motion-sites`, `website-preview`, `website-development-foundation`. Copied here from the user level: `awesome-design`, `impeccable`, `playwright-cli`. Fetched by `scripts/setup-toolkit.sh` into `ai-design-skills/`: `taste-skill` (`design-taste-frontend`) and `img2threejs`.
 
+## 12. A site like another one
+
+Start at `references/clone-rebrand.md`: what may be taken, and how the result becomes a new brand.
+
+| Skill | Repository | What for and when |
+|---|---|---|
+| `clone-website` | JCodesMore/ai-website-cloner-template | Method: observe, build, compare. |
+| `web-clone` | Jane-xiaoer/claude-skill-web-clone | Capture scripts, WebGL and complex motion, leftovers audit. Written in Chinese. |
+
+Tool, no skill: `dembrandt` through `npx`, a site's colours, type and spacing as `DESIGN.md`.
+
 ## Overlaps
 
 - `threejs-*` from cesartevisual (WebGL first) and linegel (WebGPU only) cover similar ground: choose one pack per project.
