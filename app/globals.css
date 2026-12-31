@@ -19,3 +19,28 @@ body {
 .font-display {
   font-synthesis: none;
 }
+
+/* shadcn/ui colors as HSL channels, taken from the brand palette */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 229 32% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 229 32% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 229 32% 13%;
+    --primary: 227 65% 26%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 42% 95%;
+    --secondary-foreground: 227 65% 26%;
+    --muted: 220 23% 97%;
+    --muted-foreground: 218 34% 34%;
+    --accent: 195 100% 50%;
+    --accent-foreground: 240 13% 5%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 41% 89%;
+    --input: 225 41% 89%;
+    --ring: 195 100% 50%;
+  }
+}
