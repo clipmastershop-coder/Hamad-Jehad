@@ -1,0 +1,1 @@
+Copied unchanged from https://github.com/Auriti-Labs/geo-optimizer-skill at 2f41e1e (v4.34.1, MIT). The `geo-optimizer` MCP server in `.mcp.json` runs the same version from PyPI, which matches that tag. In a cloud session, run a `geo` command as `uvx --from geo-optimizer-skill==4.34.1 geo`. To update, change the version here and in `.mcp.json` together.

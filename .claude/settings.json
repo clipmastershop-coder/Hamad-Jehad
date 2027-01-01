@@ -3,6 +3,7 @@
     "HYPERFRAMES_NO_TELEMETRY": "1"
   },
   "enabledMcpjsonServers": [
-    "chrome-devtools"
+    "chrome-devtools",
+    "geo-optimizer"
   ]
 }

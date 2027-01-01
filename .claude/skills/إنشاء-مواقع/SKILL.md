@@ -37,6 +37,7 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 | `a11y-debugging`, `debug-optimize-lcp` | here | Accessibility and loading speed, with the `chrome-devtools` MCP server |
 | `copywriting`, `cro`, `ads-landing` | Skill tool | The page has to sell or collect leads |
 | `seo-audit`, `local-seo`, `keyword-research` | Skill tool | The site should be found in search or on Maps |
+| `geo-optimizer` | Skill tool | The site should be found and quoted by ChatGPT, Claude or Google AI |
 | `site-architecture`, `schema` | here | Pages, menus and structured data |
 | `motion-sites` | Skill tool | Free designs and components, with their licences |
 | `website-preview` | Skill tool | A business the owner wants to win: its fact, notice and publishing rules always apply |

@@ -185,6 +185,7 @@ These are links in `skills/` to the same skills one level up: edit them there, t
 | `copywriting`, `cro`, `ads-landing` | Text that sells, why visitors leave, pages behind ads |
 | `seo-project-setup`, `keyword-research`, `keyword-clustering`, `seo-audit`, `seo-report`, `seo-coach` | Search: set up, find words, map them to pages, audit, report |
 | `local-seo`, `ai-visibility-audit` | Google Maps, and answers of AI assistants |
+| `geo-optimizer` | Scores a page 0-100 for how well AI search can read and cite it. Free; uses the `geo-optimizer` MCP server. `geo fix --apply` and `geo citations` only after the owner agrees |
 
 Linked the same way: `ui-ux-pro-max`, `motion-sites`, `website-preview`, `website-development-foundation`. Copied here from the user level: `awesome-design`, `impeccable`, `playwright-cli`. Fetched by `scripts/setup-toolkit.sh` into `ai-design-skills/`: `taste-skill` (`design-taste-frontend`) and `img2threejs`.
 
