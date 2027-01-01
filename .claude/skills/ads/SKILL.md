@@ -13,7 +13,7 @@ Otherwise:
 2. The words after `ads` are the task (a product, link, competitor or question).
    With no words, do a full review of the main product in `docs/BRAND.md`.
 3. Go through every skill on the list, in order. Open each with the Read tool at
-   `.claude/skills/<name>/SKILL.md` when you reach it, because some are hidden from
+   `.claude/skills/<name>/SKILL.md` (or the path its line gives) when you reach it, because some are hidden from
    the Skill tool, and pass its result to the next step. Skip one only when
    its input is missing or it has nothing to do with the task.
 4. Read and propose only, even if a listed skill can do more: never change ads,
