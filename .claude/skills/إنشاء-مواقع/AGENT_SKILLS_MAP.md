@@ -4,7 +4,7 @@ Which website skill to use when. All live in `skills/<name>/SKILL.md` beside thi
 
 ## 1. Creative and art direction
 
-Pick the direction here before any code. `design-taste-frontend` leads; `frontend-design` is the second opinion. Real brand colours beat every palette they suggest.
+Pick the direction here before any code. `frontend-design` leads. Real brand colours beat every palette they suggest.
 
 | Skill | Repository | What for and when |
 |---|---|---|
@@ -12,7 +12,7 @@ Pick the direction here before any code. `design-taste-frontend` leads; `fronten
 | `cinematic-scroll-websites` | Motionsites-AI/claude-skill | Build a cinematic scroll website (a "scroll story"), where scrolling plays a film or an animation that tells the story of a product, place or business. |
 | `walk-in` | Motionsites-AI/claude-skill | Build a "walk-in website": a site whose first screen walks the visitor into a real place (a shop, cafe, gym, salon, hotel, showroom, gallery, building) by scrolling or dragging, instead of showing them a… |
 
-Outside this folder: `design-taste-frontend` (Leonxlnx/taste-skill, installed in `~/.claude/skills`, 122 MB so not copied here): art direction and local visual check. Also `motion-sites` for licensed ready designs, `awesome-design` for known brand systems.
+Outside this folder: `motion-sites` for licensed ready designs, `awesome-design` for known brand systems.
 
 ## 2. UI, UX and design systems
 
@@ -33,7 +33,7 @@ Outside this folder: `design-taste-frontend` (Leonxlnx/taste-skill, installed in
 | `antd-component-lookup`, `antd-theme-customization` | ant-design/ant-design | Props and theming of Ant Design. Written for v5; check against v6. |
 | `write-swift` | emilkowalski/skills | How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs… |
 
-Outside this folder: `ui-ux-pro-max` (nextlevelbuilder/ui-ux-pro-max-skill) and `impeccable` (user level): search tool for rules, final polish.
+Outside this folder: `ui-ux-pro-max` (nextlevelbuilder/ui-ux-pro-max-skill): search tool for rules.
 
 ## 3. Motion design
 
@@ -186,13 +186,13 @@ These are links in `skills/` to the same skills one level up: edit them there, t
 | `seo-project-setup`, `keyword-research`, `keyword-clustering`, `seo-audit`, `seo-report`, `seo-coach` | Search: set up, find words, map them to pages, audit, report |
 | `local-seo`, `ai-visibility-audit` | Google Maps, and answers of AI assistants |
 
-Linked the same way: `ui-ux-pro-max`, `motion-sites`, `website-preview`, `website-development-foundation`. Copied here from the user level: `awesome-design`, `impeccable`, `playwright-cli`. Fetched by `scripts/setup-toolkit.sh` into `ai-design-skills/`: `taste-skill` (`design-taste-frontend`) and `img2threejs`.
+Linked the same way: `ui-ux-pro-max`, `motion-sites`, `website-preview`, `website-development-foundation`. Copied here from the user level: `awesome-design`, `playwright-cli`. Fetched by `scripts/setup-toolkit.sh` into `ai-design-skills/`: `img2threejs`.
 
 ## Overlaps
 
 - `threejs-*` from cesartevisual (WebGL first) and linegel (WebGPU only) cover similar ground: choose one pack per project.
 - Both packs have a `threejs-debugging`; linegel's is kept as `threejs-debugging-webgpu`, so links to it inside that pack mean this folder.
-- `design-taste-frontend`, `frontend-design` and `impeccable` all steer the look. The first sets the direction, the last polishes; do not let them restart each other.
+- `impeccable` and `design-taste-frontend` are banned by the owner. Do not use or reinstall them.
 - `emil-design-eng` decides, GSAP carries it out.
 - Where a skill and the owner's taste in `SKILL.md` disagree, the owner wins.
 

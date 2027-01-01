@@ -15,15 +15,14 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 
 | Always | Where | For |
 |---|---|---|
-| `design-taste-frontend` | Skill tool | Art direction and layout |
-| `frontend-design` | here | Second opinion against generic design |
+| `frontend-design` | here | Leads: an identity made for this business and its audience, before code |
 | `hallmark` | here | The floor against machine-made looks, and `scripts/sloplint.mjs` to check for them |
 | `humanizer`, `copy-editing` | here | All page text, so it does not read as machine-written |
 | `ui-ux-pro-max` | Skill tool | Structure and accessibility rules. Real brand colours win over its palettes |
 | `emil-design-eng`, `choreograph` | here | Whether something moves, how, and in what order |
 | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance` | here | Scroll scenes, split text, cleanup |
 | `web-design-guidelines`, `mobile-native`, `improve-animations`, `break-ui` | here | Checks before handover |
-| `impeccable`, `playwright-cli` | Skill tool | Final polish, browser testing |
+| `playwright-cli` | Skill tool | Browser testing |
 
 | When it fits | Where | For |
 |---|---|---|
@@ -41,7 +40,9 @@ Read `references/brief.md` (the owner's own brief) and `AGENT_SKILLS_MAP.md` (ev
 | `motion-sites` | Skill tool | Free designs and components, with their licences |
 | `website-preview` | Skill tool | A business the owner wants to win: its fact, notice and publishing rules always apply |
 
-Every website skill is also in this folder, so nothing is missing in another environment. If the Skill tool does not list one, open `skills/<name>/SKILL.md`. `design-taste-frontend` and `img2threejs` are too large for git: run `scripts/setup-toolkit.sh taste-skill img2threejs`, then open `ai-design-skills/taste-skill/skills/taste-skill/SKILL.md` or `ai-design-skills/img2threejs/SKILL.md`.
+**Never use or install `impeccable` or `design-taste-frontend`**, even where another skill suggests them: the owner banned both. Before installing any skill, read its SKILL.md and scripts, report code, network and secret access, pin a commit, and do not run its scripts until the owner has reviewed the report.
+
+Every website skill is also in this folder, so nothing is missing in another environment. If the Skill tool does not list one, open `skills/<name>/SKILL.md`. `img2threejs` is too large for git: run `scripts/setup-toolkit.sh img2threejs`, then open `ai-design-skills/img2threejs/SKILL.md`.
 
 ## 2. What this owner wants
 
@@ -64,7 +65,7 @@ Every website skill is also in this folder, so nothing is missing in another env
 
 - Every section at 320, 390, 768, 1024, 1440 and 1920 wide, phone landscape too. No sideways scroll, console errors or covered text.
 - Every button and link, the menu, keyboard focus, scrolling back up, resizing.
-- `improve-animations`, the `review` part, then fix what it finds. Then `impeccable` polish.
+- `improve-animations`, the `review` part, then fix what it finds. Close with `web-design-guidelines`, fix its findings, and say what was and was not verified.
 - For a project with a build: its lint, types and build.
 
 Send a phone tour video first, then the site. Reply short, in their language: what it looks like, what is real and what is stock, what still needs them. Never publish or message anyone without being asked.

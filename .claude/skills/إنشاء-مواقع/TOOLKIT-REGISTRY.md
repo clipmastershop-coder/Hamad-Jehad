@@ -34,13 +34,11 @@ Left out: skills for contributors of those projects, migration skills, and `next
 
 ## Installed at user level
 
-By the cloud environment's setup script. `awesome-design`, `impeccable` and `playwright-cli` are also copied into `skills/`; `design-taste-frontend` and `img2threejs` (Apache-2.0) are fetched by `scripts/setup-toolkit.sh` because of their size. Update both places together.
+By the cloud environment's setup script. `awesome-design` and `playwright-cli` are also copied into `skills/`; `img2threejs` (Apache-2.0) is fetched by `scripts/setup-toolkit.sh` because of its size. Update both places together.
 
 | Skill | Repository | Stars | Licence |
 |---|---|---|---|
 | `awesome-design` | VoltAgent/awesome-design-md | 149,853 | MIT |
-| `design-taste-frontend` | Leonxlnx/taste-skill | 135,887 | MIT |
-| `impeccable` | pbakaus/impeccable | 134,640 | Apache-2.0 |
 | `playwright-cli` | microsoft/playwright-cli (Playwright: microsoft/playwright, 104,041) | - | Apache-2.0 |
 
 ## MCP server
